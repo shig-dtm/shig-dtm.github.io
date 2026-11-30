@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { ProjectProvider, useProject } from '@/contexts/ProjectContext';
 import { PlaybackProvider } from '@/contexts/PlaybackContext';
 import { GlossaryProvider } from '@/contexts/GlossaryContext';
@@ -7,6 +7,7 @@ import TabNav from '@/components/layout/TabNav';
 import SectionStrip from '@/components/layout/SectionStrip';
 import GlossaryDictionaryModal from '@/components/glossary/GlossaryDictionaryModal';
 import OnboardingBanner from '@/components/onboarding/OnboardingBanner';
+import { getHasVisited } from '@/lib/storage/onboarding';
 // Tab1は起動直後に必ず表示するため通常importのまま保持し、Tab2〜4はバンドルサイズ対策として
 // 実際にそのタブへ切り替えられた時点で初めて読み込む（React.lazy）。
 import Tab1Construction from '@/pages/Tab1Construction';
@@ -48,10 +49,12 @@ function TabSwitcher() {
 }
 
 function Shell() {
+  const [isGuideOpen, setIsGuideOpen] = useState(() => !getHasVisited());
+
   return (
     <div className="flex min-h-screen flex-col bg-surface-950 text-slate-100">
-      <Header />
-      <OnboardingBanner />
+      <Header onOpenGuide={() => setIsGuideOpen(true)} />
+      <OnboardingBanner open={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
       <TabNav />
       <SectionStrip />
       <main className="flex-1 overflow-y-auto">

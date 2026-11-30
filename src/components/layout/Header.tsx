@@ -1,5 +1,18 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, FolderOpen, Moon, Pause, Play, Redo2, Repeat, Sun, Undo2, Volume2, VolumeX } from 'lucide-react';
+import {
+  BookOpen,
+  FolderOpen,
+  HelpCircle,
+  Moon,
+  Pause,
+  Play,
+  Redo2,
+  Repeat,
+  Sun,
+  Undo2,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { useProject } from '@/contexts/ProjectContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { useGlossary } from '@/contexts/GlossaryContext';
@@ -30,7 +43,7 @@ const AUTOSAVE_LABEL: Record<'idle' | 'pending' | 'saved', string> = {
   saved: '保存済み',
 };
 
-export default function Header() {
+export default function Header({ onOpenGuide }: { onOpenGuide: () => void }) {
   const {
     title,
     bpm,
@@ -201,6 +214,15 @@ export default function Header() {
           >
             <BookOpen size={15} />
             用語辞典
+          </button>
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="flex h-9 items-center gap-1.5 rounded-full bg-cyan-accent/15 px-3 text-xs font-semibold text-cyan-accent hover:bg-cyan-accent/25"
+            title="使い方ガイドを表示"
+          >
+            <HelpCircle size={15} />
+            使い方
           </button>
           <button
             type="button"

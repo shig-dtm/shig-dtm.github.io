@@ -2,27 +2,35 @@ import { useState } from 'react';
 import { Play, Sparkles, X } from 'lucide-react';
 import { useProject } from '@/contexts/ProjectContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
-import { getHasVisited, markVisited } from '@/lib/storage/onboarding';
+import { markVisited } from '@/lib/storage/onboarding';
 
 const DEMO_PRESET_ID = 'edm_future_bass_hybrid';
 
+interface OnboardingBannerProps {
+  /** 表示するかどうか。初回訪問時の自動表示と、ヘッダーの「？使い方」ボタンからの再表示の両方で使う。 */
+  open: boolean;
+  /** 閉じる・お試しを実行した時に呼ばれる。 */
+  onClose: () => void;
+}
+
 /**
- * 初回訪問時のみ表示するクイックガイドバナー。
+ * 基本の流れを説明するクイックガイドバナー。
  * 「まずはお試し」ボタンでデモプロジェクト（Kawaii Future Bass構成）を即座に生成・再生し、
  * 1.雰囲気を選ぶ → 2.試聴する → 3.MIDI書き出し という基本的な流れを体験できるようにする。
- * 一度閉じる・お試しを押すと、以後は再表示しない（localStorageに記録）。
+ * 表示状態は親（Shell）が持つ。初回訪問時は自動で開き、一度閉じる・お試しを押すと
+ * localStorageに記録されて次回以降は自動では開かなくなるが、ヘッダーの「？使い方」
+ * ボタンからはいつでも再表示できる。
  */
-export default function OnboardingBanner() {
-  const [dismissed, setDismissed] = useState(() => getHasVisited());
+export default function OnboardingBanner({ open, onClose }: OnboardingBannerProps) {
   const [isStarting, setIsStarting] = useState(false);
   const { generateSongStructure, setActiveTab } = useProject();
   const { togglePlay, isPlaying } = usePlayback();
 
-  if (dismissed) return null;
+  if (!open) return null;
 
   function handleDismiss() {
     markVisited();
-    setDismissed(true);
+    onClose();
   }
 
   async function handleTryDemo() {
@@ -36,7 +44,7 @@ export default function OnboardingBanner() {
     } finally {
       setIsStarting(false);
       markVisited();
-      setDismissed(true);
+      onClose();
     }
   }
 
