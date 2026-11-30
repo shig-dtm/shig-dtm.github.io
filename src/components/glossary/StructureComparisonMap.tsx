@@ -111,7 +111,7 @@ export default function StructureComparisonMap() {
     <section className="rounded-xl border border-surface-700 bg-surface-900 p-4">
       <h3 className="mb-1 text-sm font-bold text-slate-100">バンド構成 vs EDM構成 vs Kawaii Future Bass構成 比較マップ</h3>
       <p className="mb-3 text-[11px] text-slate-500">
-        ブロックの高さ・濃さは盛り上がり（エネルギー）の目安。クリックするとその用語の解説（吹奏楽アナロジー付き）が辞典で開きます。
+        ブロックの高さ・濃さは盛り上がり（エネルギー）の目安。クリックするとその用語のやさしい解説が辞典で開きます。
       </p>
       <div className="flex flex-col gap-3">
         <StructureRow rowLabel="バンド" blocks={BAND_ROW} hue="amber" onBlockClick={openDictionaryForTerm} />

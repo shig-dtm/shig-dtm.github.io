@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Play, Sparkles, X } from 'lucide-react';
+import { BookText, Play, Sparkles, X } from 'lucide-react';
 import { useProject } from '@/contexts/ProjectContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { markVisited } from '@/lib/storage/onboarding';
+import HelpManualModal from './HelpManualModal';
 
 const DEMO_PRESET_ID = 'edm_future_bass_hybrid';
 
@@ -23,6 +24,7 @@ interface OnboardingBannerProps {
  */
 export default function OnboardingBanner({ open, onClose }: OnboardingBannerProps) {
   const [isStarting, setIsStarting] = useState(false);
+  const [isManualOpen, setIsManualOpen] = useState(false);
   const { generateSongStructure, setActiveTab } = useProject();
   const { togglePlay, isPlaying } = usePlayback();
 
@@ -59,6 +61,14 @@ export default function OnboardingBanner({ open, onClose }: OnboardingBannerProp
             <span className="font-semibold text-cyan-accent">3. MIDI書き出し</span>{' '}
             の3ステップだけで、作曲の土台が作れます。
           </p>
+          <button
+            type="button"
+            onClick={() => setIsManualOpen(true)}
+            className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-cyan-accent underline-offset-2 hover:underline"
+          >
+            <BookText size={12} />
+            見ただけでは分からない方は、文章の説明書を読む
+          </button>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -80,6 +90,7 @@ export default function OnboardingBanner({ open, onClose }: OnboardingBannerProp
           </button>
         </div>
       </div>
+      <HelpManualModal open={isManualOpen} onClose={() => setIsManualOpen(false)} />
     </div>
   );
 }

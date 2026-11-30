@@ -35,7 +35,7 @@ function emptyGlossaryForm(): Omit<GlossaryTerm, 'id'> {
     reading: '',
     category: 'リズム・演奏',
     shortMeaning: '',
-    windBandAnalogy: '',
+    plainExplanation: '',
     dawUsage: '',
   };
 }
@@ -199,9 +199,9 @@ export default function MyLibrarySection() {
               className="w-full rounded-md bg-surface-900 px-2.5 py-1.5 text-sm text-slate-100"
             />
             <textarea
-              placeholder="吹奏楽に例えると"
-              value={termForm.windBandAnalogy}
-              onChange={(e) => setTermForm((f) => ({ ...f, windBandAnalogy: e.target.value }))}
+              placeholder="やさしく言うと"
+              value={termForm.plainExplanation}
+              onChange={(e) => setTermForm((f) => ({ ...f, plainExplanation: e.target.value }))}
               className="w-full rounded-md bg-surface-900 px-2.5 py-1.5 text-sm text-slate-100"
             />
             <textarea

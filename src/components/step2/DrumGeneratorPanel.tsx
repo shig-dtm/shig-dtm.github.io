@@ -4,7 +4,7 @@ import { DRUM_PATTERNS, type DrumPatternId } from '@/lib/theory';
 import { useProject } from '@/contexts/ProjectContext';
 
 /**
- * 吹奏楽打楽器発想のドラム＆フィルインジェネレーター（Phase B）。
+ * ドラム＆フィルインジェネレーター（Phase B）。
  */
 export default function DrumGeneratorPanel() {
   const { generateDrums, clearDrums, drumNotes } = useProject();

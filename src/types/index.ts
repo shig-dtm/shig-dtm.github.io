@@ -56,14 +56,14 @@ export type AccompanimentPatternId =
 export interface AccompanimentPatternInfo {
   id: AccompanimentPatternId;
   label: string; // バンド用語の正式名
-  supplement: string; // 役割の補足（吹奏楽経験者向け）
+  supplement: string; // 役割の補足（初心者にもわかりやすい言葉で）
 }
 
 export const ACCOMPANIMENT_PATTERNS: AccompanimentPatternInfo[] = [
   {
     id: 'whole-note-pad',
     label: 'ピアノ白玉',
-    supplement: '全音符で伸ばす持続和音。吹奏楽でいう伸ばしのロングトーン伴奏に近い。',
+    supplement: '1小節まるごと音を伸ばし続ける持続和音。コードの響きだけを薄く広げて土台を支える奏法。',
   },
   {
     id: 'arpeggio',
@@ -73,17 +73,17 @@ export const ACCOMPANIMENT_PATTERNS: AccompanimentPatternInfo[] = [
   {
     id: 'bridge-mute-comping',
     label: 'ギターブリッジミュート風刻み',
-    supplement: '弦を押さえて響きを抑えた8分音符の刻み。管楽器のショートスタッカートに近い役割。',
+    supplement: '音を短く切った8分音符の刻み。歯切れよく「チャッチャッ」とリズムを刻む役割。',
   },
   {
     id: 'break-rhythm',
     label: 'ブレイク入りリズム',
-    supplement: '一瞬全楽器が止まってキメを作る展開。全奏が急に休符になる演出。',
+    supplement: '一瞬すべての音が止まってキメを作る展開。急に静かになる演出。',
   },
   {
     id: 'bassline',
     label: 'ベースライン',
-    supplement: 'ルート音中心の低音パターン。吹奏楽のチューバ・コントラバスパートに相当。',
+    supplement: 'コードのルート音（根音）を中心に鳴らす低音パターン。曲全体の土台を支える役割。',
   },
 ];
 
@@ -378,7 +378,8 @@ export interface GlossaryTerm {
   reading: string;
   category: GlossaryCategory;
   shortMeaning: string;
-  windBandAnalogy: string;
+  /** 特定の楽器・ジャンルの経験に限定せず、初心者にもわかりやすい言葉で噛み砕いた説明。 */
+  plainExplanation: string;
   dawUsage: string;
   /** この用語が使われるジャンル文脈（pronpt03.md拡張、省略可＝既存データとの後方互換用）。 */
   genre?: GlossaryGenre[];

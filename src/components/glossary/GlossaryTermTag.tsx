@@ -10,7 +10,7 @@ export interface GlossaryTermTagProps {
 /**
  * DTM・バンド用語を文中に埋め込むためのタグ。点線の下線＋「?」バッジをつけ、
  * クリック（モバイルでも確実に動くようホバーではなくクリックで開閉）すると
- * 「一言でいうと／吹奏楽に例えると／DAWでの操作・効果」の3点セットの
+ * 「一言でいうと／やさしく言うと／DAWでの操作・効果」の3点セットの
  * ポップオーバーを表示する。
  */
 export default function GlossaryTermTag({ termId, children }: GlossaryTermTagProps) {
@@ -64,8 +64,8 @@ export default function GlossaryTermTag({ termId, children }: GlossaryTermTagPro
               <dd className="text-slate-300">{term.shortMeaning}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-amber-accent">吹奏楽に例えると</dt>
-              <dd className="text-slate-300">{term.windBandAnalogy}</dd>
+              <dt className="text-xs font-semibold text-amber-accent">やさしく言うと</dt>
+              <dd className="text-slate-300">{term.plainExplanation}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold text-slate-400">DAWでの操作・効果</dt>

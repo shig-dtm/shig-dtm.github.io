@@ -165,8 +165,8 @@ export default function GlossaryDictionaryModal() {
                           <dd className="text-slate-300">{term.shortMeaning}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-semibold text-amber-accent">吹奏楽に例えると</dt>
-                          <dd className="text-slate-300">{term.windBandAnalogy}</dd>
+                          <dt className="text-xs font-semibold text-amber-accent">やさしく言うと</dt>
+                          <dd className="text-slate-300">{term.plainExplanation}</dd>
                         </div>
                         <div>
                           <dt className="text-xs font-semibold text-slate-400">DAWでの操作・効果</dt>
