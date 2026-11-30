@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="DTM作曲支援ラボのロゴ：ピアノロールの音符列と再生ボタン">
+  <!-- 背景（濃紺） -->
+  <rect x="0" y="0" width="512" height="512" fill="#0b1120"/>
+
+  <!-- ピアノロール風のグリッド線（薄く） -->
+  <g stroke="#1e293b" stroke-width="2">
+    <line x1="60" y1="150" x2="452" y2="150"/>
+    <line x1="60" y1="202" x2="452" y2="202"/>
+    <line x1="60" y1="254" x2="452" y2="254"/>
+    <line x1="60" y1="306" x2="452" y2="306"/>
+    <line x1="60" y1="358" x2="452" y2="358"/>
+  </g>
+
+  <!-- MIDIノート（メロディフレーズを表現、段々と音が上がっていく） -->
+  <rect x="78" y="340" width="70" height="30" rx="8" fill="#22d3ee"/>
+  <rect x="158" y="288" width="100" height="30" rx="8" fill="#22d3ee"/>
+  <rect x="268" y="236" width="60" height="30" rx="8" fill="#22d3ee"/>
+  <rect x="158" y="184" width="130" height="30" rx="8" fill="#ec4899"/>
+  <rect x="298" y="132" width="76" height="30" rx="8" fill="#22d3ee"/>
+
+  <!-- 再生ボタンバッジ -->
+  <circle cx="392" cy="378" r="62" fill="#f59e0b" stroke="#0b1120" stroke-width="8"/>
+  <path d="M370,348 L422,378 L370,408 Z" fill="#0b1120"/>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "name": "DTM作曲支援ラボ - 作曲・コード進行アシスタント",
+  "short_name": "DTM作曲支援ラボ",
+  "description": "雰囲気タグからコード進行とメロディを自動生成し、主要DAW（Cubase／Logic Pro／Studio One／Ableton Live／FL Studioなど）で使えるMIDIファイルとして書き出せる、DTM初心者・作曲初学者のための作曲支援アプリ。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

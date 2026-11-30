@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+vitest.config.js
+vitest.config.d.ts
+playwright.config.js
+playwright.config.d.ts
+e2e/**/*.js
+e2e/**/*.d.ts
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# Dev-only notes (contain personal paths/usernames, never ship publicly)
+PROJECT_STATE_FOR_AI_REVIEW.md
+仕様書/
+pronpt/

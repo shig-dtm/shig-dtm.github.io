@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ライトモード対応: 色トークンはすべてCSS変数（RGB成分、"R G B"形式）で定義し、
+ * tailwind.config.js側でrgb(var(--color-xxx) / <alpha-value>)として参照する。
+ * デフォルト（:root）はこれまで通りのダークテーマ。[data-theme="light"]が
+ * 付いている間だけライトテーマの値に差し替わる（Header.tsxのテーマ切替ボタンが
+ * documentElementへdata-theme属性を付け外しし、localStorageへ選択を保存する）。
+ */
+:root {
+  --color-surface-950: 11 17 32;
+  --color-surface-900: 15 23 42;
+  --color-surface-800: 30 41 59;
+  --color-surface-700: 51 65 85;
+  --color-surface-600: 71 85 105;
+  --color-surface-500: 100 116 139;
+
+  --color-slate-100: 241 245 249;
+  --color-slate-200: 226 232 240;
+  --color-slate-300: 203 213 225;
+  --color-slate-400: 148 163 184;
+  --color-slate-500: 100 116 139;
+  --color-slate-600: 71 85 105;
+  --color-slate-900: 15 23 42;
+
+  --color-cyan-accent: 34 211 238;
+  --color-amber-accent: 245 158 11;
+}
+
+:root[data-theme='light'] {
+  --color-surface-950: 248 250 252;
+  --color-surface-900: 255 255 255;
+  --color-surface-800: 241 245 249;
+  --color-surface-700: 226 232 240;
+  --color-surface-600: 203 213 225;
+  --color-surface-500: 148 163 184;
+
+  --color-slate-100: 15 23 42;
+  --color-slate-200: 30 41 59;
+  --color-slate-300: 51 65 85;
+  --color-slate-400: 100 116 139;
+  --color-slate-500: 100 116 139;
+  --color-slate-600: 71 85 105;
+  --color-slate-900: 226 232 240;
+
+  --color-cyan-accent: 8 145 178;
+  --color-amber-accent: 180 83 9;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-surface-950));
+  color: rgb(var(--color-slate-100));
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glossary-term {
+  border-bottom: 1px dotted theme('colors.cyan.accent');
+  cursor: help;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: theme('colors.surface.700');
+  border-radius: 9999px;
+}

@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { ListMusic, Music2, Sparkles } from 'lucide-react';
+import { useProject } from '@/contexts/ProjectContext';
+import MoodGenerateTab from '@/components/step1/MoodGenerateTab';
+import SongStructureTab from '@/components/step1/SongStructureTab';
+import FamousProgressionTab from '@/components/step1/FamousProgressionTab';
+
+type SourceTab = 'mood' | 'song' | 'famous';
+
+/**
+ * Tab1: 構成・土台。
+ * 「雰囲気から自動生成」「有名進行から生成」「1曲構成」の3サブタブを切り替えるコンテナ。
+ * どちらのタブで直近に土台（コード進行）を生成したかは ProjectContext の
+ * lastGeneratedSource で一元管理する（他タブへ移動して戻ってきても消えない）。
+ */
+export default function Tab1Construction() {
+  const [activeSubTab, setActiveSubTab] = useState<SourceTab>('mood');
+  const { lastGeneratedSource, setLastGeneratedSource } = useProject();
+
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-3 sm:p-4">
+      <div className="grid grid-cols-3 gap-2 rounded-xl border border-surface-700 bg-surface-900 p-1">
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('mood')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition sm:text-sm ${
+            activeSubTab === 'mood' ? 'bg-cyan-accent text-surface-950' : 'text-slate-400 hover:bg-surface-800'
+          }`}
+        >
+          <Sparkles size={15} />
+          雰囲気から生成
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('famous')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition sm:text-sm ${
+            activeSubTab === 'famous' ? 'bg-cyan-accent text-surface-950' : 'text-slate-400 hover:bg-surface-800'
+          }`}
+        >
+          <Music2 size={15} />
+          有名進行から生成
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('song')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition sm:text-sm ${
+            activeSubTab === 'song' ? 'bg-cyan-accent text-surface-950' : 'text-slate-400 hover:bg-surface-800'
+          }`}
+        >
+          <ListMusic size={15} />
+          1曲構成
+        </button>
+      </div>
+
+      <div className={activeSubTab === 'mood' ? '' : 'hidden'}>
+        <MoodGenerateTab
+          showResult={lastGeneratedSource === 'mood'}
+          onGenerated={() => setLastGeneratedSource('mood')}
+        />
+      </div>
+      <div className={activeSubTab === 'famous' ? '' : 'hidden'}>
+        <FamousProgressionTab
+          showResult={lastGeneratedSource === 'famous'}
+          onGenerated={() => setLastGeneratedSource('famous')}
+        />
+      </div>
+      <div className={activeSubTab === 'song' ? '' : 'hidden'}>
+        <SongStructureTab
+          showResult={lastGeneratedSource === 'song'}
+          onGenerated={() => setLastGeneratedSource('song')}
+        />
+      </div>
+    </div>
+  );
+}

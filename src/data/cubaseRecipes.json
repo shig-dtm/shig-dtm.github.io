@@ -1,0 +1,224 @@
+[
+  {
+    "id": "lofi_chill",
+    "moodTag": "チル・Lo-Fi",
+    "title": "深夜のレコード風・温かいLo-Fiエレピ",
+    "targetPart": "コード伴奏",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "Electric Piano / Suitcase",
+      "presetExample": "Soft Electric Piano または Mark I 系プリセット",
+      "tip": "音色の『Cutoff（明るさ）』つまみがあれば少し左に回して丸くすると雰囲気が出ます。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 90Hz / High Cut (または High Shelf): 4kHz付近を -6dB",
+        "reason": "高音域を大胆に削ることで、古いラジカセやレコードのような温かみのあるこもり感を作ります。"
+      },
+      {
+        "slot": 2,
+        "effect": "Magneto II",
+        "settings": "Saturation: 30〜40% / Tape Speed: 15 ips",
+        "reason": "アナログテープ特有の心地よい歪みと太さを加え、デジタル臭さを消します。"
+      },
+      {
+        "slot": 3,
+        "effect": "Tube Compressor",
+        "settings": "Input: 適度に上げてGain Reductionが -3dB 程度になる位置 / Drive: 20%",
+        "reason": "音の粒立ちを均一にし、BGMとしてずっと聴いていられる落ち着いたまとまりを出します。"
+      }
+    ],
+    "send": {
+      "effect": "RoomWorks SE",
+      "settings": "Reverb Time: 1.1s / Mix: 100%（トラック側のセンド量で 15〜20% に調整）",
+      "reason": "狭い部屋で鳴っているような自然な空気感を足します。"
+    },
+    "cubaseWorkTip": "MIDIを貼り付けた後、ベロシティ（音の強さ・吹奏楽のダイナミクス記号に相当）を全体的に60〜80くらいに下げると優しいタッチになります。"
+  },
+  {
+    "id": "emotional_ballad",
+    "moodTag": "切ない・エモい",
+    "title": "透明感と余韻のあるエモーショナル・ピアノ",
+    "targetPart": "コード伴奏・アルペジオ",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "Grand Piano",
+      "presetExample": "Yamaha S90ES Piano または Natural Grand Piano",
+      "tip": "アコースティックピアノ系の素直な音色を選ぶのがポイントです。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 70Hz / 250Hz付近を -2.5dB (Q: 2.0) / 8kHz付近を +2.5dB",
+        "reason": "250Hzのモワッと感を削ってスッキリさせ、8kHzを上げてハンマーの繊細なキラメキを出します。"
+      },
+      {
+        "slot": 2,
+        "effect": "Tube Compressor",
+        "settings": "Attack: 30ms（遅め） / Release: Auto / Ratio: 3:1",
+        "reason": "アタックを遅めにすることで鍵盤を弾いた瞬間の強弱を残しつつ、消え際の余韻を綺麗に伸ばします。"
+      }
+    ],
+    "send": {
+      "effect": "RoomWorks SE",
+      "settings": "Reverb Time: 2.4s / Pre-Delay: 25ms / センド量: 25〜30%",
+      "reason": "Pre-Delayを少し入れることで、ピアノの輪郭をぼかさずにホールのような深い残響を作れます。"
+    },
+    "cubaseWorkTip": "白玉（全音符）のコードだけでなく、1小節の中で音をバラしてアルペジオ（分散和音）にすると一気にエモさが増します。"
+  },
+  {
+    "id": "anime_rock_upbeat",
+    "moodTag": "疾走感・アニメOP風",
+    "title": "バンドに埋もれないキレのあるロックピアノ＆シンセ",
+    "targetPart": "コードバッキング・フレーズ",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "Bright Piano または Synth Lead",
+      "presetExample": "Bright Grand Piano（ギターの代わりに8分刻みで使うと初心者でも迫力が出ます）",
+      "tip": "ギター打ち込みは難易度が高いため、まずは硬めのピアノでリズムを刻むのがおすすめです。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 120Hz / 2.5kHz付近を +3.5dB / 6kHz付近を +2.0dB",
+        "reason": "低音をバッサリ切ってベースと住み分け、2.5kHzを強調してドラムやギターの中でも前に抜ける音にします。"
+      },
+      {
+        "slot": 2,
+        "effect": "Magneto II",
+        "settings": "Saturation: 45% / High Frequency Adjust: +2dB",
+        "reason": "倍音成分を増やして音圧感を底上げし、疾走感のあるアタックを作ります。"
+      },
+      {
+        "slot": 3,
+        "effect": "Tube Compressor",
+        "settings": "Attack: 10ms（速め） / Ratio: 4:1 / Gain Reduction: -5dB前後",
+        "reason": "強めにコンプをかけて、8分音符の刻みがすべて同じ強さでバシッと揃うようにします。"
+      }
+    ],
+    "send": {
+      "effect": "PingPongDelay + RoomWorks SE",
+      "settings": "Delay: 8分音符設定でセンド量 10% / Reverb: Time 1.0s でセンド量 15%",
+      "reason": "リバーブをかけすぎると疾走感が失われるため、短い残響と薄めのディレイでキレを保ちます。"
+    },
+    "cubaseWorkTip": "MIDIノートの長さを少し短め（吹奏楽のスタッカート気味）にすると、ブリッジミュートのような歯切れの良いロックなノリが出ます。"
+  },
+  {
+    "id": "midnight_drive_citypop",
+    "moodTag": "夜中のドライブ",
+    "title": "80sシティポップ風・浮遊感FMエレピ",
+    "targetPart": "コード伴奏・メロディ",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "DX / FM Piano",
+      "presetExample": "DX7 系または Bell Piano 系のプリセット",
+      "tip": "少し金属的でキラキラした響きのエレピを選ぶと夜の高速道路の雰囲気にマッチします。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "Chorus (または StudioChorus)",
+        "settings": "Rate: 0.8Hz / Depth: 40% / Mix: 35%",
+        "reason": "音をわずかに揺らして左右に広げることで、都会的でノスタルジックな浮遊感を生み出します。"
+      },
+      {
+        "slot": 2,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 100Hz / 300Hz付近を -2dB / 10kHz (High Shelf) を +3dB",
+        "reason": "中低域の重たさを取り除き、高音のキラキラした空気感だけを際立たせます。"
+      },
+      {
+        "slot": 3,
+        "effect": "Tube Compressor",
+        "settings": "Ratio: 2.5:1 / Gain Reduction: -2〜3dB",
+        "reason": "音のピークを軽く抑える程度で、ナチュラルなダイナミクスを残します。"
+      }
+    ],
+    "send": {
+      "effect": "MonoDelay + RoomWorks SE",
+      "settings": "Delay: 付点8分音符（Feedback 20%）センド量 18% / Reverb: Time 1.8s センド量 20%",
+      "reason": "付点8分のディレイを薄く混ぜることで、コードの隙間に心地よいリズムの余韻が生まれます。"
+    },
+    "cubaseWorkTip": "テンションコード（9thや7thを含む和音）を鳴らすと最も映える音作りです。"
+  },
+  {
+    "id": "dark_serious",
+    "moodTag": "ダーク・シリアス",
+    "title": "不穏で冷たいシネマティック・シンセベル＆パッド",
+    "targetPart": "アルペジオ・モチーフフレーズ",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "Synth Pad / Bell / Dark",
+      "presetExample": "Dark Pad または Glass Bell 系のプリセット",
+      "tip": "ガラスや金属を叩いたような冷たい音色を選ぶと緊張感が出ます。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 150Hz / 600Hz付近を -4dB (Q: 1.5) / 5kHz付近を +2dB",
+        "reason": "人の声に近い温かい帯域（600Hz付近）を削ることで、冷たく無機質な印象を作ります。"
+      },
+      {
+        "slot": 2,
+        "effect": "DaTube (または Distortion)",
+        "settings": "Drive: 15% / Mix: 20%",
+        "reason": "ごく薄く歪みを混ぜることで、綺麗なだけの音に不穏なザラつきを加えます。"
+      },
+      {
+        "slot": 3,
+        "effect": "AutoPan",
+        "settings": "Rate: 1/2小節 / Width: 50%",
+        "reason": "音が左右の耳の間をゆっくり行ったり来たりするようにして、不安感や奥行きを演出します。"
+      }
+    ],
+    "send": {
+      "effect": "RoomWorks SE",
+      "settings": "Reverb Time: 3.5s / Mix: 100%（センド量 35〜40%）",
+      "reason": "深くて長いリバーブをたっぷりかけることで、広大な暗い空間に響いているような演出になります。"
+    },
+    "cubaseWorkTip": "同じ音程のフレーズを淡々と繰り返すと、サスペンスやトラップ風の緊張感が高まります。"
+  },
+  {
+    "id": "kawaii_future_bass",
+    "moodTag": "Kawaii Future Bass",
+    "title": "キラキラ可愛いベル&プラック・リード",
+    "targetPart": "メロディ・対旋律・装飾フレーズ",
+    "instrument": {
+      "plugin": "HALion Sonic (標準音源)",
+      "searchKeyword": "Bell / Pluck / Glockenspiel",
+      "presetExample": "Crystal Bells または Music Box 系プリセット",
+      "tip": "メロディと同じフレーズを1オクターブ上のベル系音色で薄く重ねると、ジャンル特有のキラキラ感が出ます。"
+    },
+    "inserts": [
+      {
+        "slot": 1,
+        "effect": "StudioEQ",
+        "settings": "Low Cut: 300Hz / 8kHz付近を +3dB",
+        "reason": "低域をバッサリ削って高音域の煌びやかさだけを残し、コード伴奏やベースと周波数帯がかぶらないようにします。"
+      },
+      {
+        "slot": 2,
+        "effect": "MonoDelay",
+        "settings": "Delay: 1/8付点 / Feedback: 25% / Mix: 20%",
+        "reason": "付点8分のディレイで軽快な跳ねを足し、Future Bass特有の浮遊感を演出します。"
+      },
+      {
+        "slot": 3,
+        "effect": "Tube Compressor",
+        "settings": "Attack: 速め / Ratio: 3:1 / Gain Reduction: -3dB前後",
+        "reason": "ベルやプラックのアタックを少し抑え、粒立ちを揃えて耳に刺さりにくくします。"
+      }
+    ],
+    "send": {
+      "effect": "RoomWorks SE + PingPongDelay",
+      "settings": "Reverb Time: 2.0s（センド量20%）/ PingPongDelay: 1/4、Feedback 30%（センド量15%）",
+      "reason": "広がりのあるリバーブと左右に跳ねるディレイを組み合わせ、ステレオ感のある『広い』サウンドにします。"
+    },
+    "cubaseWorkTip": "コード伴奏は丸サ進行（Fmaj7-E7-Am7-C7のようなセカンダリードミナントを含む借用和音進行）を使うと一気にそれらしくなります。キックに合わせて伴奏を軽くサイドチェインでダッキングさせるのもポイントです。"
+  }
+]
