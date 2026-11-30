@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ListMusic, Music2, Sparkles } from 'lucide-react';
 import { useProject } from '@/contexts/ProjectContext';
 import MoodGenerateTab from '@/components/step1/MoodGenerateTab';
@@ -12,10 +12,18 @@ type SourceTab = 'mood' | 'song' | 'famous';
  * 「雰囲気から自動生成」「有名進行から生成」「1曲構成」の3サブタブを切り替えるコンテナ。
  * どちらのタブで直近に土台（コード進行）を生成したかは ProjectContext の
  * lastGeneratedSource で一元管理する（他タブへ移動して戻ってきても消えない）。
+ * このコンポーネント外（初回ガイドの「まずはお試し」等）から生成がトリガーされた場合も、
+ * lastGeneratedSourceの変化に追従して対応するサブタブを自動で表示する。
  */
 export default function Tab1Construction() {
   const [activeSubTab, setActiveSubTab] = useState<SourceTab>('mood');
   const { lastGeneratedSource, setLastGeneratedSource } = useProject();
+
+  useEffect(() => {
+    if (lastGeneratedSource) {
+      setActiveSubTab(lastGeneratedSource);
+    }
+  }, [lastGeneratedSource]);
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4 p-3 sm:p-4">
