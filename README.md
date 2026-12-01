@@ -109,10 +109,30 @@ src/
 │  ├─ song/             1曲構成ジェネレーター
 │  ├─ analysis/         音域バランス診断
 │  ├─ webmidi/          Web MIDI出力
+│  ├─ analytics/        アクセス解析（GA4、任意設定）
+│  ├─ monitoring/        エラートラッキング（Sentry、任意設定）
+│  ├─ ads/              広告配信（AdSense、任意設定）
 │  └─ storage/          Myレシピ・カスタム用語帳・初回ガイド表示状態の保存
 ├─ data/              内蔵の用語辞典データ・音作りレシピデータ
 └─ types/             アプリ全体で使う型定義
 ```
+
+---
+
+## 商用公開に向けた設定（任意）
+
+このアプリは、以下の機能をすべて**未設定でも問題なく動作**します。必要なものだけ、自分のアカウントを作って設定してください。
+
+| 機能 | サービス | 必要な作業 |
+|---|---|---|
+| アクセス解析 | Google Analytics (GA4) | [analytics.google.com](https://analytics.google.com/) でプロパティを作成し、測定ID（`G-`から始まる文字列）を取得 |
+| エラートラッキング | [Sentry](https://sentry.io/) | プロジェクトを作成し、DSN（Client Keys）を取得 |
+| 広告 | Google AdSense | [AdSenseに登録](https://adsense.google.com/)・サイト審査を通過後、パブリッシャーID（`ca-pub-`から始まる文字列）と広告ユニットのスロットIDを取得。審査用に `public/ads.txt` の更新も必要（ファイル内にコメントで手順あり） |
+| 投げ銭（寄付） | [Ko-fi](https://ko-fi.com/) や [Buy Me a Coffee](https://www.buymeacoffee.com/) 等 | アカウントを作成し、プロフィールページのURLを取得 |
+
+取得した値は、`.env.example` をコピーして作った **`.env.local`**（ローカル開発用、git管理対象外）か、**GitHubリポジトリのSecrets**（本番公開用。Settings > Secrets and variables > Actions で `.env.example` と同じ名前で登録）に設定してください。本番ビルド（`.github/workflows/deploy-pages.yml`）は、登録されたSecretsを自動的にビルドへ反映します。
+
+フッターの「フィードバック」ボタンから、GitHub Issue（公開）またはメールで不具合報告・要望を受け付けられます。「利用規約」「プライバシーポリシー」「免責事項」もフッターから確認できますが、内容は一般的なひな形です。実際に広告配信・課金等を本格的に開始する前には、専門家（弁護士等）によるレビューを受けることを推奨します。
 
 ---
 

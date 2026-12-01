@@ -25,6 +25,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # 以下はすべて任意設定（リポジトリの Settings > Secrets and variables > Actions で
+          # 登録したSecretsの値が入る。未登録なら空文字になり、対応する機能は自動的に無効化される）。
+          VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID }}
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          VITE_ADSENSE_CLIENT_ID: ${{ secrets.VITE_ADSENSE_CLIENT_ID }}
+          VITE_ADSENSE_FOOTER_SLOT_ID: ${{ secrets.VITE_ADSENSE_FOOTER_SLOT_ID }}
+          VITE_DONATION_URL: ${{ secrets.VITE_DONATION_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

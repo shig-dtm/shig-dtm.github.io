@@ -5,6 +5,7 @@ import { GlossaryProvider } from '@/contexts/GlossaryContext';
 import Header from '@/components/layout/Header';
 import TabNav from '@/components/layout/TabNav';
 import SectionStrip from '@/components/layout/SectionStrip';
+import Footer from '@/components/layout/Footer';
 import GlossaryDictionaryModal from '@/components/glossary/GlossaryDictionaryModal';
 import OnboardingBanner from '@/components/onboarding/OnboardingBanner';
 import { getHasVisited } from '@/lib/storage/onboarding';
@@ -60,6 +61,7 @@ function Shell() {
       <main className="flex-1 overflow-y-auto">
         <TabSwitcher />
       </main>
+      <Footer />
       <GlossaryDictionaryModal />
     </div>
   );
