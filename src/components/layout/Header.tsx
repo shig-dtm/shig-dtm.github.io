@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   BookOpen,
   FolderOpen,
+  GraduationCap,
   HelpCircle,
   Moon,
   Pause,
@@ -27,7 +28,7 @@ function MuteButton({ label, muted, onToggle }: { label: string; muted: boolean;
       onClick={onToggle}
       aria-label={`${label}ミュート切り替え`}
       title={`${label}ミュート`}
-      className={`flex h-9 items-center gap-1 rounded-full px-2 text-xs ${
+      className={`flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-xs ${
         muted ? 'bg-red-900/40 text-red-300' : 'text-slate-400 hover:bg-surface-800'
       }`}
     >
@@ -171,7 +172,7 @@ export default function Header({ onOpenGuide }: { onOpenGuide: () => void }) {
           </select>
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
           <button
             type="button"
             onClick={() => void togglePlay()}
@@ -210,15 +211,26 @@ export default function Header({ onOpenGuide }: { onOpenGuide: () => void }) {
           <button
             type="button"
             onClick={openDictionary}
-            className="flex h-9 items-center gap-1.5 rounded-full bg-amber-accent/15 px-3 text-xs font-semibold text-amber-accent hover:bg-amber-accent/25"
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-accent/15 px-3 text-xs font-semibold text-amber-accent hover:bg-amber-accent/25"
           >
             <BookOpen size={15} />
             用語辞典
           </button>
+          {/* 作曲ガイドは別ページ（ビルド時に静的HTMLとして出力: guide/plugin.ts）。作業中の内容を残すため新しいタブで開く */}
+          <a
+            href="./guide/"
+            target="_blank"
+            rel="noopener"
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-cyan-accent/15 px-3 text-xs font-semibold text-cyan-accent hover:bg-cyan-accent/25"
+            title="コード進行の仕組みを解説した作曲ガイドを開く（新しいタブ）"
+          >
+            <GraduationCap size={15} />
+            作曲ガイド
+          </a>
           <button
             type="button"
             onClick={onOpenGuide}
-            className="flex h-9 items-center gap-1.5 rounded-full bg-cyan-accent/15 px-3 text-xs font-semibold text-cyan-accent hover:bg-cyan-accent/25"
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-cyan-accent/15 px-3 text-xs font-semibold text-cyan-accent hover:bg-cyan-accent/25"
             title="使い方ガイドを表示"
           >
             <HelpCircle size={15} />

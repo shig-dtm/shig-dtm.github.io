@@ -5,7 +5,7 @@
 // ============================================================================
 
 import { useState } from 'react';
-import { Music2, Sparkles, Sun, Wand2 } from 'lucide-react';
+import { ExternalLink, Music2, Sparkles, Sun, Wand2 } from 'lucide-react';
 import { FAMOUS_PROGRESSIONS, type FamousProgressionId } from '@/types';
 import { ROOT_NAMES } from '@/lib/theory';
 import { useProject } from '@/contexts/ProjectContext';
@@ -68,6 +68,16 @@ export default function FamousProgressionTab({ showResult, onGenerated }: Famous
             );
           })}
         </div>
+        {/* 選択中の進行の解説記事（作曲ガイド）へのリンク。記事のURLは進行IDと同じスラッグ（guide/content.ts） */}
+        <a
+          href={`./guide/${progressionId}/`}
+          target="_blank"
+          rel="noopener"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cyan-accent hover:underline"
+        >
+          {FAMOUS_PROGRESSIONS.find((p) => p.id === progressionId)?.label}の仕組みと全キーのコード表を読む
+          <ExternalLink size={12} />
+        </a>
       </section>
 
       {/* キー選択 */}
