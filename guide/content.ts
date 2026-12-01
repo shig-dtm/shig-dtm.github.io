@@ -5,7 +5,8 @@
 // 手書きするのはキーCの例だけにしている（手書きの表による綴り間違いを防ぐため）。
 // ============================================================================
 
-import { keyTable, note, progressionStrip, toolCta, type GuidePage } from './render';
+import { CATEGORY_LABEL, keyTable, note, progressionStrip, toolCta, type GuideCategory, type GuidePage } from './render';
+import { EXTRA_ARTICLES } from './content-extra';
 import type { ProgressionStep } from './theory';
 
 const PUBLISHED = '2026-12-01';
@@ -60,6 +61,7 @@ const degreePage: GuidePage = {
     'コード進行でよく見る「IV→V→IIIm→VIm」のような度数（ディグリー）表記の読み方を、DTM初心者向けに解説。ダイアトニックコードの一覧（全12キー）と、トニック・サブドミナント・ドミナントの役割も紹介します。',
   summary: '「IV→V→IIIm→VIm」の読み方。ダイアトニックコード全12キー表と、コードの3つの役割。',
   published: PUBLISHED,
+  category: 'basics',
   body: `
 <p class="lead">コード進行の解説でよく見る「IV→V→IIIm→VIm」のようなローマ数字。これは<strong>度数（ディグリー）表記</strong>と呼ばれ、キーに関係なく進行の形を表すための書き方です。読めるようになると、有名な進行をどのキーにも持っていけるようになります。</p>
 
@@ -110,6 +112,7 @@ const oudouPage: GuidePage = {
     'J-POPやアニソンのサビで定番の「王道進行（IVM7→V7→IIIm7→VIm）」を解説。切なさと高揚感が出る理由、全12キーのコード表、DTMで使うときのアレンジのコツを紹介します。',
   summary: 'J-POP・アニソンのサビの定番。切なさと高揚感が出る理由と、全キー表・アレンジのコツ。',
   published: PUBLISHED,
+  category: 'progressions',
   body: `
 <p class="lead">J-POPやアニソンのサビで、とにかくよく使われるコード進行が<strong>王道進行</strong>です。「切ないのに盛り上がる」という独特の雰囲気があり、聴けば「あ、この感じ」と分かる人も多いはずです。</p>
 
@@ -138,7 +141,7 @@ ${keyTable(OUDOU, '王道進行（IVM7→V7→IIIm7→VIm）のキー別コー�
 <p>4小節の王道進行を2周するとき、2周目の最後を <code>IV→V→I</code> にすると、サビの区切りがはっきりします。ずっとループさせたい場合は VIm で終わり、区切りたい場合は I で終える、と使い分けるのがおすすめです。</p>
 
 <h3>IIIm を III7 に変えて、ドラマチックに</h3>
-<p>3つ目のコードを <code>IIIm7（Em7）</code> から <code>III7（E7）</code> に変えると、次の VIm（Am）へ強く引っ張られる、よりドラマチックな響きになります。III7 はキーの音階にない音（キーCなら G♯）を含むので、メロディがその音とぶつからないか確認しましょう。</p>
+<p>3つ目のコードを <code>IIIm7（Em7）</code> から <code>III7（E7）</code> に変えると、次の VIm（Am）へ強く引っ張られる、よりドラマチックな響きになります（<a href="/guide/secondary-dominant/">セカンダリードミナント</a>と呼ばれるテクニックです）。III7 はキーの音階にない音（キーCなら G♯）を含むので、メロディがその音とぶつからないか確認しましょう。</p>
 
 <h3>伴奏はシンプルでも成立する</h3>
 <p>進行そのものに表情があるので、ベースはルート音を8分音符で刻むだけでも十分に疾走感が出ます。ピアノやパッドは、セブンスや9thを足すと都会的な雰囲気になります。</p>
@@ -154,6 +157,7 @@ const komuroPage: GuidePage = {
     '90年代J-POPで多用された「小室進行（VIm→IV→V→I）」を解説。マイナーから始まって明るく解決する仕組み、全12キーのコード表、ダンスミュージックやDTMでのアレンジのコツを紹介します。',
   summary: 'マイナーから始まり明るく解決する、哀愁と疾走感の進行。全キー表とアレンジのコツ。',
   published: PUBLISHED,
+  category: 'progressions',
   body: `
 <p class="lead"><strong>小室進行</strong>は、90年代のJ-POPで多用された、哀愁と疾走感をあわせ持つコード進行です。今でもアニソンやボカロ曲、ダンスミュージックで定番として使われています。</p>
 
@@ -201,6 +205,7 @@ const marusaPage: GuidePage = {
     'シティポップやR&B風の曲で人気の「丸サ進行（IVM7→III7→VIm7→Vm7→I7）」を解説。おしゃれに聞こえる理由（セカンダリードミナントとツーファイブ）、全12キーのコード表、メロディの注意点を紹介します。',
   summary: 'シティポップ・R&B風の定番。おしゃれに聞こえる理由と、メロディで気を付けたい音。',
   published: PUBLISHED,
+  category: 'progressions',
   body: `
 <p class="lead"><strong>丸サ進行</strong>は、おしゃれでジャジーな雰囲気を手軽に出せるコード進行です。シティポップやR&B風のJ-POP、ボカロ曲などで広く使われています。</p>
 
@@ -215,7 +220,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 <p>丸サ進行の III7（E7）と I7（C7）は、キーCのダイアトニックコード（<a href="/guide/degree/">キーの音階だけで作ったコード</a>）ではありません。E7 には G♯、C7 には B♭ という、キーCの音階にない音が含まれています。この<strong>キーの外の音</strong>が、ふつうのポップスとは違う、少し大人びた響きを生みます。</p>
 
 <h3>III7 は VIm7 への「強い引力」</h3>
-<p>III7（E7）は、次の VIm7（Am7）を「主役」と見立てたときのドミナント（V7）にあたるコードで、<strong>セカンダリードミナント</strong>と呼ばれます。E7 の G♯ が Am の A へ半音で引っ張られるので、強い流れが生まれます。</p>
+<p>III7（E7）は、次の VIm7（Am7）を「主役」と見立てたときのドミナント（V7）にあたるコードで、<strong><a href="/guide/secondary-dominant/">セカンダリードミナント</a></strong>と呼ばれます。E7 の G♯ が Am の A へ半音で引っ張られるので、強い流れが生まれます。</p>
 
 <h3>Vm7→I7 は、最初の IVM7 への「ツーファイブ」</h3>
 <p>4小節目の Vm7→I7（Gm7→C7）は、キーFでいう IIm7→V7、ジャズでおなじみの<strong>ツーファイブ</strong>です。つまり、次の周回の IVM7（FM7）へ向かって強く引っ張る役割をしています。どこにも完全には着地せず、<strong>常に次のコードへ流れていく</strong>ので、ループさせても飽きにくい進行になっています。</p>
@@ -248,6 +253,7 @@ const canonPage: GuidePage = {
     'パッヘルベルの「カノン」に由来する「カノン進行（I→V→VIm→IIIm→IV→I→IV→V）」を解説。感動的に聞こえる理由、なめらかに下がるベースラインの作り方、全12キーのコード表を紹介します。',
   summary: '感動系バラードの定番。下がっていくベースラインの作り方と全キー表。',
   published: PUBLISHED,
+  category: 'progressions',
   body: `
 <p class="lead"><strong>カノン進行</strong>は、クラシックの名曲から生まれた、感動的で温かい雰囲気のコード進行です。J-POPのバラードや、卒業・結婚式で流れるような曲で定番になっています。</p>
 
@@ -285,23 +291,29 @@ ${toolCta('「DTM作曲支援ラボ」では、カノン進行を好きなキー
 `,
 };
 
-export const ARTICLES: GuidePage[] = [degreePage, oudouPage, komuroPage, marusaPage, canonPage];
+export const ARTICLES: GuidePage[] = [degreePage, oudouPage, komuroPage, marusaPage, canonPage, ...EXTRA_ARTICLES];
+
+function articleCard(a: GuidePage): string {
+  return `<li><a href="/${a.path}"><span class="t">${a.title.split('｜')[0].split('？')[0]}</span><span class="d">${a.summary}</span></a></li>`;
+}
+
+const CATEGORY_ORDER: GuideCategory[] = ['basics', 'progressions', 'production'];
 
 export const INDEX_PAGE: GuidePage = {
   path: 'guide/',
-  title: '作曲ガイド｜コード進行の基本と有名進行の解説',
+  title: '作曲ガイド｜コード進行・メロディ・打ち込みの基本',
   description:
-    'DTM初心者・作曲初学者向けの作曲ガイド。度数（ディグリー）表記の読み方から、王道進行・小室進行・丸サ進行・カノン進行の仕組みと全12キーのコード表まで、すぐ使える形で解説します。',
+    'DTM初心者・作曲初学者向けの作曲ガイド。度数表記やセカンダリードミナント、メロディの音選びなどの基礎から、王道進行・丸サ進行などの有名コード進行、ドラム・ベースの打ち込みやKawaii Future Bassの作り方まで、すぐ使える形で解説します。',
   summary: '',
   published: PUBLISHED,
   body: `
-<p class="lead">コード進行の基本と、J-POPやアニソンで定番の有名進行を、DTMですぐ使える形で解説しています。どの記事にも全12キーのコード表を載せているので、好きなキーでそのまま打ち込めます。</p>
-<ul class="card-list">
-${ARTICLES.map(
-  (a) =>
-    `<li><a href="/${a.path}"><span class="t">${a.title.split('｜')[0].split('？')[0]}</span><span class="d">${a.summary}</span></a></li>`
+<p class="lead">コード進行とメロディの基礎、J-POPやアニソンで定番の有名進行、ドラム・ベースの打ち込みまで、DTMですぐ使える形で解説しています。コード進行の記事には全12キーのコード表を載せているので、好きなキーでそのまま打ち込めます。</p>
+${CATEGORY_ORDER.map(
+  (cat) =>
+    `<h2>${CATEGORY_LABEL[cat]}</h2>\n<ul class="card-list">\n${ARTICLES.filter((a) => a.category === cat)
+      .map(articleCard)
+      .join('\n')}\n</ul>`
 ).join('\n')}
-</ul>
 ${toolCta('解説を読んだら、実際に音を鳴らしてみましょう。「DTM作曲支援ラボ」では、雰囲気や有名進行からコード進行を自動生成し、MIDIファイルとして書き出せます。')}
 `,
 };

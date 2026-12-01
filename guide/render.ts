@@ -30,8 +30,18 @@ export interface GuidePage {
   /** 一覧ページ用の短い説明 */
   summary: string;
   published: string;
+  /** 一覧ページでのカテゴリ（記事のみ） */
+  category?: GuideCategory;
   body: string;
 }
+
+export type GuideCategory = 'basics' | 'progressions' | 'production';
+
+export const CATEGORY_LABEL: Record<GuideCategory, string> = {
+  basics: 'コード・メロディの基礎',
+  progressions: '有名コード進行',
+  production: '打ち込み・ジャンル別の作り方',
+};
 
 export function escapeHtml(text: string): string {
   return text
@@ -85,6 +95,27 @@ export function toolCta(text: string): string {
   return `<aside class="cta"><p>${text}</p><a class="button" href="/?utm_source=guide" >${SITE_NAME}を開く（無料）</a></aside>`;
 }
 
+/**
+ * ドラムの打ち込み位置を示すグリッド（1小節・8分音符8マス）。
+ * hits は8文字で、'x' = 打つ、'o' = オープンハイハットなど別の音、'.' = 休み。
+ */
+export function drumGrid(caption: string, rows: { name: string; hits: string }[]): string {
+  const counts = ['1', '&', '2', '&', '3', '&', '4', '&'];
+  const head = counts.map((c) => `<th scope="col">${c}</th>`).join('');
+  const body = rows
+    .map(
+      (r) =>
+        `<tr><th scope="row">${escapeHtml(r.name)}</th>${r.hits
+          .split('')
+          .map((h) => `<td>${h === 'x' ? '●' : h === 'o' ? '○' : ''}</td>`)
+          .join('')}</tr>`
+    )
+    .join('');
+  return `<div class="table-wrap"><table class="grid"><caption>${escapeHtml(
+    caption
+  )}</caption><thead><tr><th scope="col">パート</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 export function note(html: string): string {
   return `<aside class="note">${html}</aside>`;
 }
@@ -126,6 +157,8 @@ caption{text-align:left;padding:10px 12px 4px;font-size:13px;color:var(--muted)}
 th,td{padding:7px 12px;border-top:1px solid var(--border);text-align:left}
 thead th{font-size:12px;color:var(--muted);font-weight:600}
 tbody th{font-weight:700}
+.grid td{text-align:center;min-width:30px;color:var(--accent);font-size:15px;padding:7px 6px}
+.grid thead th:not(:first-child){text-align:center;padding:7px 6px}
 .minor{font-weight:400;color:var(--muted);font-size:12px}
 .note{background:var(--amber-soft);border-left:4px solid var(--amber);padding:12px 14px;border-radius:6px;margin:16px 0;font-size:15px}
 .note p:last-child{margin-bottom:0}

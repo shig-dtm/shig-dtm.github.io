@@ -16,7 +16,12 @@ export function renderGuideFiles(env: PageEnv): Record<string, string> {
   const files: Record<string, string> = {};
   files[`${INDEX_PAGE.path}index.html`] = renderPage(INDEX_PAGE, env, []);
   for (const article of ARTICLES) {
-    const related = ARTICLES.filter((a) => a !== article);
+    // 同じカテゴリの記事を優先し、合計4本まで「ほかの解説」に出す
+    const others = ARTICLES.filter((a) => a !== article);
+    const related = [
+      ...others.filter((a) => a.category === article.category),
+      ...others.filter((a) => a.category !== article.category),
+    ].slice(0, 4);
     files[`${article.path}index.html`] = renderPage(article, env, related);
   }
 
