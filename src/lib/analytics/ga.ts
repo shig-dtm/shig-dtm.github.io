@@ -22,8 +22,11 @@ export function initAnalytics(): void {
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
+  // gtag.js は dataLayer に積まれた「arguments オブジェクト」だけを命令として解釈する。
+  // ...args（通常の配列）で push すると config 等が無視され、ページビューが一切送信されない。
+  function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   }
   gtag('js', new Date());
   gtag('config', measurementId, {
