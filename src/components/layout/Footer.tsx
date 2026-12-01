@@ -3,7 +3,6 @@ import { Coffee, MessageSquareHeart, Scale } from 'lucide-react';
 import LegalModal from '@/components/legal/LegalModal';
 import FeedbackModal from '@/components/feedback/FeedbackModal';
 import AdSlot from '@/components/ads/AdSlot';
-import { useAutoAds } from '@/lib/ads/useAutoAds';
 
 type LegalTab = 'terms' | 'privacy' | 'disclaimer';
 
@@ -13,13 +12,13 @@ type LegalTab = 'terms' | 'privacy' | 'disclaimer';
  * VITE_DONATION_URL / VITE_ADSENSE_CLIENT_ID が設定されている場合のみ、
  * 投げ銭リンク・広告枠をそれぞれ表示する（未設定時は何も表示しない）。
  * 自動広告（Auto ads）はVITE_ADSENSE_FOOTER_SLOT_IDの有無に関わらず、
- * VITE_ADSENSE_CLIENT_IDが設定されていれば有効化される。
+ * index.htmlに静的に埋め込まれたAdSenseスクリプトとVITE_ADSENSE_CLIENT_IDの
+ * 設定だけで有効化される（詳細はindex.htmlのコメント参照）。
  */
 export default function Footer() {
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const donationUrl = import.meta.env.VITE_DONATION_URL;
-  useAutoAds();
 
   return (
     <footer className="border-t border-surface-700 bg-surface-900 px-3 py-3 sm:px-4">

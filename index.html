@@ -9,6 +9,10 @@
       content="雰囲気タグからコード進行とメロディを自動生成し、主要DAW（Cubase／Logic Pro／Studio One／Ableton Live／FL Studioなど）で使えるMIDIファイルとして書き出せる、DTM初心者・作曲初学者のための作曲支援アプリ。"
     />
     <meta name="theme-color" content="#0b1120" />
+    <!-- Google AdSenseのスクリプトタグは、VITE_ADSENSE_CLIENT_ID設定時のみ
+         vite.config.tsのプラグインがビルド時にここへ静的に挿入する（未設定時は何も挿入しない）。
+         所有権確認クローラが検出できるよう、JavaScriptでの動的挿入ではなく
+         ビルド済みHTML内に直接タグとして存在させる必要があるため。 -->
 
     <!-- OGP / Twitterカード -->
     <meta property="og:type" content="website" />

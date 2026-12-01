@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { loadAdSenseScript } from '@/lib/ads/loadAdSense';
+
+declare global {
+  interface Window {
+    adsbygoogle: unknown[];
+  }
+}
 
 export interface AdSlotProps {
   /** AdSenseダッシュボードで作成した広告ユニットのスロットID。 */
@@ -8,9 +13,12 @@ export interface AdSlotProps {
 }
 
 /**
- * Google AdSenseの広告枠。
- * VITE_ADSENSE_CLIENT_ID（パブリッシャーID）が未設定の場合は何も表示しない
- * （広告申請・審査が済んでいない間も、壊れた広告枠を表示しないようにするため）。
+ * Google AdSenseの手動広告ユニット枠。
+ * ベースのAdSenseスクリプト自体はindex.htmlに静的に埋め込まれている
+ * （所有権確認クローラが検出できるよう、JavaScriptでの動的挿入にしていない）ため、
+ * ここではその広告ユニットをpushするだけでよい。
+ * VITE_ADSENSE_CLIENT_ID または slotId が未設定の場合は何も表示しない
+ * （自動広告のみ使う場合、空のdata-ad-slotを出すとAdSenseが不正な形式とみなすため）。
  */
 export default function AdSlot({ slotId, className }: AdSlotProps) {
   const insRef = useRef<HTMLModElement>(null);
@@ -18,8 +26,6 @@ export default function AdSlot({ slotId, className }: AdSlotProps) {
 
   useEffect(() => {
     if (!clientId || !slotId) return;
-    const ok = loadAdSenseScript();
-    if (!ok) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
@@ -27,9 +33,6 @@ export default function AdSlot({ slotId, className }: AdSlotProps) {
     }
   }, [clientId, slotId]);
 
-  // slotId未設定時は手動広告ユニットを描画しない（自動広告のみ使う場合、
-  // 空のdata-ad-slotでinsタグを出すとAdSenseが不正な形式とみなすため）。
-  // 自動広告自体の有効化はuseAutoAds（AdSenseスクリプトの読み込み）で行う。
   if (!clientId || !slotId) return null;
 
   return (
