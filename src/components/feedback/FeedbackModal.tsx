@@ -14,7 +14,7 @@ const CATEGORY_LABEL: Record<FeedbackCategory, string> = {
   other: 'その他のご意見',
 };
 
-const GITHUB_REPO_URL = 'https://github.com/shig-dtm/DTM_supportApp_public';
+const GITHUB_REPO_URL = 'https://github.com/shig-dtm/shig-dtm.github.io';
 const CONTACT_EMAIL = 'dtm.sakkyoku.lab@gmail.com';
 
 /**
