@@ -18,7 +18,7 @@ interface DegreeEntry {
 
 /**
  * 進行ごとの度数テンプレート（1小節1コード想定）。
- * 丸サ進行のIII7・I7はダイアトニックではない借用和音（セカンダリードミナント）。
+ * 丸サ進行のIII7・I7はダイアトニックではないセカンダリードミナント（III7はVIm、I7はIVへのV7）。
  */
 const FAMOUS_PROGRESSION_TEMPLATES: Record<FamousProgressionId, DegreeEntry[]> = {
   // 王道進行: IVmaj7 - V7 - iii7 - vi7

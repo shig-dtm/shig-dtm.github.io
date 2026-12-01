@@ -195,7 +195,7 @@ export const FAMOUS_PROGRESSIONS: FamousProgressionInfo[] = [
     id: 'oudou',
     label: '王道進行',
     romanNumerals: 'IV → V → iii → vi',
-    description: 'アニメ・J-POPで非常によく使われる定番進行（通称「小悪魔コード」）。例: 「君の知らない物語」',
+    description: 'アニメ・J-POPのサビで非常によく使われる定番進行。切なさと高揚感をあわせ持つ。例: 「君の知らない物語」',
   },
   {
     id: 'komuro',
@@ -208,7 +208,7 @@ export const FAMOUS_PROGRESSIONS: FamousProgressionInfo[] = [
     label: '丸サ進行',
     romanNumerals: 'IV → III7 → vi → I7',
     description:
-      '椎名林檎「丸の内サディスティック」由来。III7とI7はキーから外れたセカンダリードミナント（借用和音）で、おしゃれな浮遊感を生む。',
+      '椎名林檎「丸の内サディスティック」由来。III7とI7はキーの外の音を含むセカンダリードミナントで、おしゃれな浮遊感を生む。',
   },
   {
     id: 'canon',
