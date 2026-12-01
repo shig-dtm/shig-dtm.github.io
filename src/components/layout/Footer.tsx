@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Coffee, MessageSquareHeart, Scale } from 'lucide-react';
+import { BookOpen, Coffee, MessageSquareHeart, Scale } from 'lucide-react';
 import LegalModal from '@/components/legal/LegalModal';
 import FeedbackModal from '@/components/feedback/FeedbackModal';
 import AdSlot from '@/components/ads/AdSlot';
@@ -25,6 +25,11 @@ export default function Footer() {
       <AdSlot slotId={import.meta.env.VITE_ADSENSE_FOOTER_SLOT_ID ?? ''} className="mb-3" />
 
       <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-slate-500">
+        {/* 作曲ガイドはビルド時に静的HTMLとして出力される別ページ（guide/plugin.ts） */}
+        <a href="./guide/" className="flex items-center gap-1 text-cyan-accent hover:brightness-110">
+          <BookOpen size={12} />
+          作曲ガイド
+        </a>
         <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-1 hover:text-slate-300">
           <MessageSquareHeart size={12} />
           フィードバック

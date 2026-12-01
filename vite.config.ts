@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { guidePagesPlugin } from './guide/plugin';
 
 /**
  * VITE_ADSENSE_CLIENT_ID が設定されている場合のみ、Google AdSenseのスクリプトタグを
@@ -37,7 +38,15 @@ export default defineConfig(({ mode }) => {
     // GitHub Pagesのようなリポジトリ名サブパス配下への公開でも動くよう、
     // 絶対パス('/')ではなく相対パスでビルドする（リポジトリ名変更にも強い）。
     base: './',
-    plugins: [react(), adsenseHtmlPlugin(env.VITE_ADSENSE_CLIENT_ID)],
+    plugins: [
+      react(),
+      adsenseHtmlPlugin(env.VITE_ADSENSE_CLIENT_ID),
+      // 作曲ガイド（検索流入用の静的な解説ページ）と sitemap.xml・robots.txt を出力する
+      guidePagesPlugin({
+        gaMeasurementId: env.VITE_GA_MEASUREMENT_ID,
+        adsenseClientId: env.VITE_ADSENSE_CLIENT_ID,
+      }),
+    ],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
