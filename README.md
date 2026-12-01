@@ -127,7 +127,7 @@ src/
 |---|---|---|
 | アクセス解析 | Google Analytics (GA4) | [analytics.google.com](https://analytics.google.com/) でプロパティを作成し、測定ID（`G-`から始まる文字列）を取得 |
 | エラートラッキング | [Sentry](https://sentry.io/) | プロジェクトを作成し、DSN（Client Keys）を取得 |
-| 広告 | Google AdSense | [AdSenseに登録](https://adsense.google.com/)・サイト審査を通過後、パブリッシャーID（`ca-pub-`から始まる文字列）と広告ユニットのスロットIDを取得。審査用に `public/ads.txt` の更新も必要（ファイル内にコメントで手順あり） |
+| 広告 | Google AdSense | [AdSenseに登録](https://adsense.google.com/)・サイト審査を通過後、パブリッシャーID（`ca-pub-`から始まる文字列）を取得して`VITE_ADSENSE_CLIENT_ID`に設定すれば自動広告（Auto ads）が有効になる。手動の広告ユニットを個別に配置したい場合のみ、広告ユニットのスロットIDも取得して`VITE_ADSENSE_FOOTER_SLOT_ID`に設定（任意）。審査用に `public/ads.txt` の更新も必要（ファイル内にコメントで手順あり） |
 | 投げ銭（寄付） | [Ko-fi](https://ko-fi.com/) や [Buy Me a Coffee](https://www.buymeacoffee.com/) 等 | アカウントを作成し、プロフィールページのURLを取得 |
 
 取得した値は、`.env.example` をコピーして作った **`.env.local`**（ローカル開発用、git管理対象外）か、**GitHubリポジトリのSecrets**（本番公開用。Settings > Secrets and variables > Actions で `.env.example` と同じ名前で登録）に設定してください。本番ビルド（`.github/workflows/deploy-pages.yml`）は、登録されたSecretsを自動的にビルドへ反映します。

@@ -17,7 +17,7 @@ export default function AdSlot({ slotId, className }: AdSlotProps) {
   const clientId = import.meta.env.VITE_ADSENSE_CLIENT_ID;
 
   useEffect(() => {
-    if (!clientId) return;
+    if (!clientId || !slotId) return;
     const ok = loadAdSenseScript();
     if (!ok) return;
     try {
@@ -25,9 +25,12 @@ export default function AdSlot({ slotId, className }: AdSlotProps) {
     } catch {
       // 広告ブロッカー等で失敗しても、アプリ本体には影響させない。
     }
-  }, [clientId]);
+  }, [clientId, slotId]);
 
-  if (!clientId) return null;
+  // slotId未設定時は手動広告ユニットを描画しない（自動広告のみ使う場合、
+  // 空のdata-ad-slotでinsタグを出すとAdSenseが不正な形式とみなすため）。
+  // 自動広告自体の有効化はuseAutoAds（AdSenseスクリプトの読み込み）で行う。
+  if (!clientId || !slotId) return null;
 
   return (
     <ins
