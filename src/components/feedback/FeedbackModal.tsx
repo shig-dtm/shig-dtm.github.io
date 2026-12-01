@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Mail, MessageSquareHeart, X } from 'lucide-react';
+import { Check, Copy, Github, Mail, MessageSquareHeart, X } from 'lucide-react';
 
 export interface FeedbackModalProps {
   open: boolean;
@@ -15,20 +15,32 @@ const CATEGORY_LABEL: Record<FeedbackCategory, string> = {
 };
 
 const GITHUB_REPO_URL = 'https://github.com/shig-dtm/shig-dtm.github.io';
-const CONTACT_EMAIL = 'dtm.sakkyoku.lab@gmail.com';
+const CONTACT_EMAIL = 'shig23083@gmail.com';
 
 /**
  * アプリ内フィードバックフォーム。
  * 入力内容はこのアプリのサーバーには送信されない（サーバー自体が存在しないため）。
  * 送信方法は、GitHub Issueの新規作成画面（本文・タイトル入力済み）を開くか、
- * mailto: リンクでメールクライアントを開くかの2通りから選べるようにし、
+ * mailto: リンク（＋宛先・本文のコピー）でメールを送るかを選べるようにし、
  * GitHubアカウントが無い一般ユーザーでも連絡できるようにしている。
  */
 export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
   const [category, setCategory] = useState<FeedbackCategory>('request');
   const [body, setBody] = useState('');
+  const [copied, setCopied] = useState<'address' | 'body' | null>(null);
 
   if (!open) return null;
+
+  // mailto: はPCで既定のメールアプリが未設定だと何も起きないため、コピーでの送信手段も用意する
+  const copy = async (text: string, kind: 'address' | 'body') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(kind);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      window.prompt('コピーしてお使いください', text);
+    }
+  };
 
   const title = `[${CATEGORY_LABEL[category]}] `;
   const encodedTitle = encodeURIComponent(title);
@@ -100,25 +112,52 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
         </div>
 
         <p className="mb-2 text-[11px] text-slate-500">
-          入力内容はこのアプリが独自に保存することはありません。下のボタンから、GitHub（公開されます）かメール（開発者に直接届きます）のどちらかでお送りください。
+          入力内容はこのアプリが独自に保存することはありません。下のボタンからメールでお送りください（開発者にだけ届きます）。
         </p>
 
         <div className="flex flex-col gap-2">
           <a
+            href={mailtoUrl}
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-cyan-accent py-2.5 text-sm font-bold text-surface-950 hover:brightness-95"
+          >
+            <Mail size={16} />
+            メールアプリで送る
+          </a>
+
+          <div className="rounded-lg border border-surface-700 bg-surface-800 p-2.5">
+            <p className="mb-1.5 text-[11px] text-slate-400">
+              メールアプリが開かない場合は、内容と宛先をコピーして、お使いのメール（Gmailなど）から送ってください。
+            </p>
+            <div className="flex items-center gap-1.5">
+              <span className="min-w-0 flex-1 truncate font-mono text-xs text-slate-200">{CONTACT_EMAIL}</span>
+              <button
+                type="button"
+                onClick={() => copy(CONTACT_EMAIL, 'address')}
+                className="flex shrink-0 items-center gap-1 rounded-md bg-surface-700 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-surface-600"
+              >
+                {copied === 'address' ? <Check size={12} /> : <Copy size={12} />}
+                {copied === 'address' ? 'コピーしました' : '宛先をコピー'}
+              </button>
+              <button
+                type="button"
+                onClick={() => copy(`${title}\n\n${body}`, 'body')}
+                disabled={!body.trim()}
+                className="flex shrink-0 items-center gap-1 rounded-md bg-surface-700 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-surface-600 disabled:opacity-40"
+              >
+                {copied === 'body' ? <Check size={12} /> : <Copy size={12} />}
+                {copied === 'body' ? 'コピーしました' : '内容をコピー'}
+              </button>
+            </div>
+          </div>
+
+          <a
             href={githubIssueUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-slate-100 py-2.5 text-sm font-bold text-surface-950 hover:brightness-95"
+            className="flex items-center justify-center gap-1 py-1 text-[11px] text-slate-500 underline-offset-2 hover:text-slate-300 hover:underline"
           >
-            <Github size={16} />
-            GitHubで報告する
-          </a>
-          <a
-            href={mailtoUrl}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-surface-700 bg-surface-800 py-2.5 text-sm font-semibold text-slate-200 hover:bg-surface-700"
-          >
-            <Mail size={16} />
-            メールで送る
+            <Github size={12} />
+            GitHubアカウントをお持ちの方はIssueでも受け付けています（内容は公開されます）
           </a>
         </div>
       </div>

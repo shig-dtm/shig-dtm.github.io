@@ -11,7 +11,7 @@ export interface LegalModalProps {
 type LegalTab = 'terms' | 'privacy' | 'disclaimer';
 
 const APP_NAME = 'DTM作曲支援ラボ';
-const CONTACT_EMAIL = 'dtm.sakkyoku.lab@gmail.com';
+const CONTACT_EMAIL = 'shig23083@gmail.com';
 const LAST_UPDATED = '2026年12月1日';
 
 /**
