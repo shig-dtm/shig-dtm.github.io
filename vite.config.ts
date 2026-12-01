@@ -32,7 +32,37 @@ function adsenseHtmlPlugin(clientId: string | undefined): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+/**
+ * VITE_GA_MEASUREMENT_ID が設定されている本番ビルドでのみ、GA4 の公式スニペットを
+ * index.html の <head> に静的に挿入する。
+ * 以前は main.tsx から JavaScript で動的に読み込んでいたが、Google Search Console の
+ * 「Google アナリティクスで所有権を確認」はHTMLに直接書かれたタグしか検出できないため、
+ * AdSense と同じく静的タグにしている。開発サーバーでは計測しない。
+ */
+function gaHtmlPlugin(measurementId: string | undefined, isBuild: boolean): Plugin {
+  return {
+    name: 'ga-html',
+    transformIndexHtml() {
+      if (!isBuild || !measurementId) return [];
+      if (!/^G-[A-Z0-9]+$/.test(measurementId)) throw new Error(`Invalid VITE_GA_MEASUREMENT_ID: ${measurementId}`);
+      return [
+        {
+          tag: 'script',
+          injectTo: 'head',
+          attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${measurementId}` },
+        },
+        {
+          tag: 'script',
+          injectTo: 'head',
+          // gtag.js は dataLayer に積まれた arguments オブジェクトだけを解釈するため、公式スニペットの形のまま使う
+          children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${measurementId}',{anonymize_ip:true});`,
+        },
+      ];
+    },
+  };
+}
+
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
     // GitHub Pagesのようなリポジトリ名サブパス配下への公開でも動くよう、
@@ -41,6 +71,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       adsenseHtmlPlugin(env.VITE_ADSENSE_CLIENT_ID),
+      gaHtmlPlugin(env.VITE_GA_MEASUREMENT_ID, command === 'build'),
       // 作曲ガイド（検索流入用の静的な解説ページ）と sitemap.xml・robots.txt を出力する
       guidePagesPlugin({
         gaMeasurementId: env.VITE_GA_MEASUREMENT_ID,

@@ -4,7 +4,6 @@ import App from './App';
 import { applyTheme, getStoredTheme } from './lib/theme';
 import { registerServiceWorker } from './lib/registerServiceWorker';
 import { initErrorTracking } from './lib/monitoring/sentry';
-import { initAnalytics } from './lib/analytics/ga';
 import './index.css';
 
 // Reactのレンダリング前に適用し、保存済みテーマと異なる一瞬の表示（フラッシュ）を防ぐ。
@@ -19,7 +18,7 @@ if (import.meta.env.PROD) {
 // どちらも対応する環境変数が未設定の場合は何もしない（本番公開まではアクセス解析・エラー
 // トラッキングのどちらも動かない状態のまま安全に開発できる）。
 initErrorTracking();
-initAnalytics();
+// Google Analytics は vite.config.ts の gaHtmlPlugin がビルド済み index.html に静的に埋め込む。
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
