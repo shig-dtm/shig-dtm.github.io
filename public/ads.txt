@@ -1,3 +1,1 @@
-# Google AdSenseの審査・掲載を開始する際は、AdSenseダッシュボードの指示に従って
-# 以下のような1行を追加してください（pub-部分はご自身のパブリッシャーIDに置き換え）。
-# google.com, pub-xxxxxxxxxxxxxxxx, DIRECT, f08c47fec0942fa0
+google.com, pub-8918182416334183, DIRECT, f08c47fec0942fa0
