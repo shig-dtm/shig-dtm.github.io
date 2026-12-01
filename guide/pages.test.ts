@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderGuideFiles } from './plugin';
 import { ARTICLES } from './content';
+import { SITE_PAGES } from './site-pages';
 
 describe('guide pages', () => {
   const files = renderGuideFiles({});
@@ -10,6 +11,14 @@ describe('guide pages', () => {
     expect(files['guide/index.html']).toBeDefined();
     expect(files['sitemap.xml']).toContain('/guide/kawaii-future-bass/');
     expect(files['robots.txt']).toContain('Sitemap:');
+    for (const p of SITE_PAGES) expect(files[`${p.path}index.html`]).toBeDefined();
+  });
+
+  it('privacy policy carries the AdSense-required cookie disclosures', () => {
+    const html = files['privacy/index.html'];
+    expect(html).toContain('https://adssettings.google.com/');
+    expect(html).toContain('https://www.aboutads.info/');
+    expect(html).toContain('https://policies.google.com/technologies/partner-sites');
   });
 
   it('has unique paths and a category on every article', () => {
@@ -20,7 +29,7 @@ describe('guide pages', () => {
   it('only links to guide pages that exist', () => {
     for (const [name, html] of Object.entries(files)) {
       if (!name.endsWith('.html')) continue;
-      for (const [, target] of html.matchAll(/href="\/(guide\/[^"#?]*)"/g)) {
+      for (const [, target] of html.matchAll(/href="\/((?:guide|about|privacy|terms)\/[^"#?]*)"/g)) {
         expect(files[`${target}index.html`], `${name} → /${target}`).toBeDefined();
       }
     }

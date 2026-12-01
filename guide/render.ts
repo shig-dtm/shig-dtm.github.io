@@ -189,7 +189,8 @@ function adsenseSnippet(clientId: string): string {
 export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]): string {
   const url = `${SITE_ORIGIN}/${page.path}`;
   const isIndex = page.path === 'guide/';
-  const jsonLd = isIndex
+  const isGuideArticle = page.path.startsWith('guide/') && !isIndex;
+  const jsonLd = !isGuideArticle
     ? null
     : {
         '@context': 'https://schema.org',
@@ -214,7 +215,9 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
 
   const crumbs = isIndex
     ? `<nav class="crumbs"><a href="/">${SITE_NAME}</a> › 作曲ガイド</nav>`
-    : `<nav class="crumbs"><a href="/">${SITE_NAME}</a> › <a href="/guide/">作曲ガイド</a></nav>`;
+    : isGuideArticle
+      ? `<nav class="crumbs"><a href="/">${SITE_NAME}</a> › <a href="/guide/">作曲ガイド</a></nav>`
+      : `<nav class="crumbs"><a href="/">${SITE_NAME}</a></nav>`;
 
   return `<!doctype html>
 <html lang="ja">
@@ -226,7 +229,7 @@ ${env.adsenseClientId ? adsenseSnippet(env.adsenseClientId) : ''}
 <meta name="description" content="${escapeHtml(page.description)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0b1120">
-<meta property="og:type" content="${isIndex ? 'website' : 'article'}">
+<meta property="og:type" content="${isGuideArticle ? 'article' : 'website'}">
 <meta property="og:title" content="${escapeHtml(page.title)}">
 <meta property="og:description" content="${escapeHtml(page.description)}">
 <meta property="og:url" content="${url}">
@@ -253,7 +256,7 @@ ${relatedHtml}
 </main>
 <footer class="site-footer">
 <p><a href="/">${SITE_NAME}</a>：コード進行の自動生成からMIDI書き出しまで、ブラウザだけで使える無料の作曲支援ツール</p>
-<p>利用規約・プライバシーポリシーは<a href="/">アプリ</a>画面下部からご覧いただけます。</p>
+<p><a href="/guide/">作曲ガイド</a> ・ <a href="/about/">運営者情報・お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/terms/">利用規約・免責事項</a></p>
 </footer>
 </body>
 </html>

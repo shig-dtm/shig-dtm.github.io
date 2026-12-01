@@ -49,8 +49,14 @@
   --color-amber-accent: 180 83 9;
 }
 
-html, body, #root {
+html, body {
   height: 100%;
+}
+
+/* height ではなく min-height にする: アプリの中身が画面より長くなったとき #root も伸びるようにし、
+   index.html で #root の直後に置いている静的な紹介セクション（guide/plugin.ts）と重ならないようにする。 */
+#root {
+  min-height: 100%;
 }
 
 body {
