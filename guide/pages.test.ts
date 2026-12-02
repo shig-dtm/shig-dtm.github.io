@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { renderGuideFiles } from './plugin';
 import { ARTICLES } from './content';
 import { SITE_PAGES } from './site-pages';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { INDEX_PAGE } from './content';
+import { ogImageFile } from './render';
 
 describe('guide pages', () => {
   const files = renderGuideFiles({});
@@ -33,5 +37,18 @@ describe('guide pages', () => {
         expect(files[`${target}index.html`], `${name} → /${target}`).toBeDefined();
       }
     }
+  });
+
+  it('every page has a generated OGP image (run `npm run og` after adding a page)', () => {
+    for (const page of [{ path: '' }, INDEX_PAGE, ...ARTICLES, ...SITE_PAGES]) {
+      expect(existsSync(resolve(__dirname, '..', 'public', ogImageFile(page))), ogImageFile(page)).toBe(true);
+    }
+  });
+
+  it('pages point og:image at their own image with a large card', () => {
+    const files = renderGuideFiles({});
+    const html = files['guide/oudou/index.html'];
+    expect(html).toContain('https://shig-dtm.github.io/og/guide-oudou.png');
+    expect(html).toContain('summary_large_image');
   });
 });

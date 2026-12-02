@@ -22,6 +22,12 @@ export interface PageEnv {
   adsenseClientId?: string;
 }
 
+/** OGP画像のパス（public/ 配下。例: guide/oudou/ → og/guide-oudou.png）。画像は scripts/generate-og.ts で生成 */
+export function ogImageFile(page: Pick<GuidePage, 'path'>): string {
+  const slug = page.path.replace(/\/$/, '').replace(/\//g, '-') || 'home';
+  return `og/${slug}.png`;
+}
+
 export interface GuidePage {
   /** 出力パス（例: "guide/oudou/"）。末尾スラッシュ付きのディレクトリ形式 */
   path: string;
@@ -233,9 +239,11 @@ ${env.adsenseClientId ? adsenseSnippet(env.adsenseClientId) : ''}
 <meta property="og:title" content="${escapeHtml(page.title)}">
 <meta property="og:description" content="${escapeHtml(page.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_ORIGIN}/icons/icon-512.png">
+<meta property="og:image" content="${SITE_ORIGIN}/${ogImageFile(page)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="${SITE_NAME}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 ${env.gaMeasurementId ? gaSnippet(env.gaMeasurementId) : ''}

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "og": "vite-node scripts/generate-og.ts"
   },
   "dependencies": {
     "@sentry/browser": "^11.21.0",
