@@ -27,7 +27,7 @@ export const aboutPage: GuidePage = {
 <tbody>
 <tr><th scope="row">サイト名</th><td>${APP_NAME}</td></tr>
 <tr><th scope="row">URL</th><td>https://shig-dtm.github.io/</td></tr>
-<tr><th scope="row">運営者</th><td>shig-dtm</td></tr>
+<tr><th scope="row">運営者</th><td>シグ</td></tr>
 <tr><th scope="row">お問い合わせ</th><td><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></td></tr>
 </tbody></table></div>
 
