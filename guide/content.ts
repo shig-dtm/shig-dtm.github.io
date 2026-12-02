@@ -7,6 +7,7 @@
 
 import { CATEGORY_LABEL, keyTable, note, progressionStrip, toolCta, type GuideCategory, type GuidePage } from './render';
 import { EXTRA_ARTICLES } from './content-extra';
+import { MORE_ARTICLES } from './content-more';
 import type { ProgressionStep } from './theory';
 
 const PUBLISHED = '2026-12-01';
@@ -291,7 +292,19 @@ ${toolCta('「DTM作曲支援ラボ」では、カノン進行を好きなキー
 `,
 };
 
-export const ARTICLES: GuidePage[] = [degreePage, oudouPage, komuroPage, marusaPage, canonPage, ...EXTRA_ARTICLES];
+// 一覧ページ・紹介セクションでは、カテゴリ内でこの配列の順に並ぶ
+export const ARTICLES: GuidePage[] = [
+  degreePage,
+  MORE_ARTICLES[0], // コード進行の作り方
+  ...EXTRA_ARTICLES.slice(0, 2), // セカンダリードミナント・メロディの音選び
+  ...MORE_ARTICLES.slice(1, 4), // 借用和音・分数コード・転調
+  oudouPage,
+  komuroPage,
+  marusaPage,
+  canonPage,
+  ...EXTRA_ARTICLES.slice(2), // ドラム・ベース・Kawaii Future Bass
+  ...MORE_ARTICLES.slice(4), // Lo-Fi・シティポップ
+];
 
 function articleCard(a: GuidePage): string {
   return `<li><a href="/${a.path}"><span class="t">${a.title.split('｜')[0].split('？')[0]}</span><span class="d">${a.summary}</span></a></li>`;

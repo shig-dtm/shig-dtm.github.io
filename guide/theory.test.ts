@@ -22,4 +22,16 @@ describe('guide theory spelling', () => {
     expect(chordName(byName('A'), { degree: 2, quality: 'dom7' })).toBe('C♯7');
     expect(relativeMinorName(byName('B♭'))).toBe('Gm');
   });
+
+  it('spells flat (borrowed) degrees without double flats', () => {
+    const flatSix = { degree: 5, quality: 'maj' as const, alter: -1 };
+    const flatSeven = { degree: 6, quality: 'maj' as const, alter: -1 };
+    expect(chordName(byName('C'), flatSix)).toBe('A♭');
+    expect(chordName(byName('C'), flatSeven)).toBe('B♭');
+    expect(chordName(byName('F'), flatSix)).toBe('D♭');
+    expect(chordName(byName('D♭'), flatSix)).toBe('A');
+    expect(chordName(byName('D♭'), flatSeven)).toBe('C♭');
+    expect(chordName(byName('B'), flatSix)).toBe('G');
+    expect(chordName(byName('C'), { degree: 1, quality: 'm7b5' })).toBe('Dm7(♭5)');
+  });
 });

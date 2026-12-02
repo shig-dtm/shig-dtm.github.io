@@ -52,16 +52,23 @@ export function relativeMinorName(key: MajorKey): string {
  * 長音階の度数（0=I … 6=VII）の音を、そのキーの調号に沿った綴りで返す。
  * 例: spellDegree(F, 3) → "B♭"
  */
-export function spellDegree(key: MajorKey, degree: number): string {
-  const letter = (key.letter + degree) % 7;
+export function spellDegree(key: MajorKey, degree: number, alter = 0): string {
+  let letter = (key.letter + degree) % 7;
   const tonicPc = NATURAL_PC[key.letter] + key.accidental;
-  const targetPc = (((tonicPc + MAJOR_SCALE_STEPS[degree]) % 12) + 12) % 12;
+  const targetPc = (((tonicPc + MAJOR_SCALE_STEPS[degree] + alter) % 12) + 12) % 12;
   // 幹音からの差を -6〜+5 の範囲に正規化して変化記号の数にする
-  const diff = ((((targetPc - NATURAL_PC[letter]) % 12) + 18) % 12) - 6;
+  const diffFrom = (l: number) => ((((targetPc - NATURAL_PC[l]) % 12) + 18) % 12) - 6;
+  let diff = diffFrom(letter);
+  // ♭VI などキーの外の度数で生じるダブルフラット／ダブルシャープ（例: D♭キーの♭VI = B♭♭）は
+  // 読みにくいので、隣の幹音を使った異名同音（A）に綴り直す
+  if (Math.abs(diff) >= 2) {
+    letter = (letter + (diff < 0 ? 6 : 1)) % 7;
+    diff = diffFrom(letter);
+  }
   return LETTERS[letter] + accidentalSymbol(diff);
 }
 
-export type GuideChordQuality = 'maj' | 'min' | 'maj7' | 'dom7' | 'min7' | 'dim';
+export type GuideChordQuality = 'maj' | 'min' | 'maj7' | 'dom7' | 'min7' | 'dim' | 'm7b5' | 'min9' | 'maj9';
 
 const QUALITY_SUFFIX: Record<GuideChordQuality, string> = {
   maj: '',
@@ -70,6 +77,9 @@ const QUALITY_SUFFIX: Record<GuideChordQuality, string> = {
   dom7: '7',
   min7: 'm7',
   dim: 'dim',
+  m7b5: 'm7(♭5)',
+  min9: 'm9',
+  maj9: 'M9',
 };
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
@@ -78,13 +88,16 @@ export interface ProgressionStep {
   /** 長音階の度数（0=I … 6=VII）。ルートはすべてそのキーの音階上の音 */
   degree: number;
   quality: GuideChordQuality;
+  /** キーの外の度数にする場合の半音の変化（-1 = ♭VI のような♭度数） */
+  alter?: number;
 }
 
 /** 度数表記（日本でよく使われる「IVM7」「VIm」形式） */
 export function degreeLabel(step: ProgressionStep): string {
-  return ROMAN[step.degree] + QUALITY_SUFFIX[step.quality];
+  const prefix = step.alter ? (step.alter < 0 ? '♭' : '♯') : '';
+  return prefix + ROMAN[step.degree] + QUALITY_SUFFIX[step.quality];
 }
 
 export function chordName(key: MajorKey, step: ProgressionStep): string {
-  return spellDegree(key, step.degree) + QUALITY_SUFFIX[step.quality];
+  return spellDegree(key, step.degree, step.alter ?? 0) + QUALITY_SUFFIX[step.quality];
 }
