@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Sparkles, Sun, Wand2 } from 'lucide-react';
+import { ExternalLink, Sparkles, Sun, Wand2 } from 'lucide-react';
 import { ACCOMPANIMENT_PATTERNS, MOOD_TAGS, type AccompanimentPatternId } from '@/types';
+import { MOOD_GUIDE_LINKS, guideHref } from '@/data/guideLinks';
 import { useProject } from '@/contexts/ProjectContext';
 import { ROOT_NAMES, type HarmonicRhythmStyle, type VoicingStyle } from '@/lib/theory';
 import GlossaryTermTag from '@/components/glossary/GlossaryTermTag';
@@ -70,6 +71,7 @@ export default function MoodGenerateTab({ showResult, onGenerated }: MoodGenerat
   };
 
   const resultVisible = showResult && hasGenerated;
+  const moodGuideLink = MOOD_GUIDE_LINKS[moodTagId];
 
   return (
     <div className="flex flex-col gap-6">
@@ -98,6 +100,18 @@ export default function MoodGenerateTab({ showResult, onGenerated }: MoodGenerat
             );
           })}
         </div>
+        {/* 選択中の雰囲気に解説記事（作曲ガイド）がある場合だけ、控えめなテキストリンクを出す */}
+        {moodGuideLink && (
+          <a
+            href={guideHref(moodGuideLink.path)}
+            target="_blank"
+            rel="noopener"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cyan-accent hover:underline"
+          >
+            {moodGuideLink.label}
+            <ExternalLink size={12} />
+          </a>
+        )}
       </section>
 
       {/* キー設定 */}

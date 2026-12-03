@@ -365,6 +365,7 @@ export const SONG_STRUCTURE_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'band-key-change',
+    guidePath: 'guide/modulation/',
     term: '転調（Key Change・半音上げ転調など）',
     reading: 'てんちょう',
     readingAliases: ['key change', 'modulation'],

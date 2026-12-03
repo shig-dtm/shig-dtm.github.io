@@ -3,6 +3,8 @@
 // すべてのモジュール（音楽理論エンジン・MIDI生成・UI）はこの型に準拠すること。
 // ============================================================================
 
+import type { GuidePath } from '@/data/guideLinks';
+
 // ---------------------------------------------------------------------------
 // 雰囲気タグ（機能①②④で共通利用。idは src/data/cubaseRecipes.json の
 // moodTag id と完全一致させること）
@@ -387,6 +389,8 @@ export interface GlossaryTerm {
   readingAliases?: string[];
   /** 関連用語のID配列。クリックでジャンプするクロスリンクに使う。省略可。 */
   relatedIds?: string[];
+  /** 内容が対応する作曲ガイド記事のパス（例: 'guide/modulation/'）。src/data/guideLinks.ts の GUIDE_PATHS から選ぶ。省略可。 */
+  guidePath?: GuidePath;
 }
 
 // ---------------------------------------------------------------------------

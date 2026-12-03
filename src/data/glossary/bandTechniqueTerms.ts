@@ -111,6 +111,7 @@ export const BAND_TECHNIQUE_TERMS: GlossaryTerm[] = [
   // --- ベース奏法 ---
   {
     id: 'band-tech-root-note',
+    guidePath: 'guide/bassline/',
     term: 'ルート弾き（Root Note Playing）',
     reading: 'るーとびき',
     readingAliases: ['root note', 'ルートプレイ'],
@@ -169,6 +170,7 @@ export const BAND_TECHNIQUE_TERMS: GlossaryTerm[] = [
   // --- リズムパターン ---
   {
     id: 'band-tech-eight-beat',
+    guidePath: 'guide/drum-patterns/',
     term: '8ビート（Eight Beat）',
     reading: 'えいとびーと',
     readingAliases: ['eight beat', '8beat'],
@@ -197,6 +199,7 @@ export const BAND_TECHNIQUE_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'band-tech-four-on-the-floor',
+    guidePath: 'guide/drum-patterns/',
     term: '4つ打ち（Four-on-the-floor、バンド/ロック文脈）',
     reading: 'よつうち',
     readingAliases: ['four-on-the-floor', 'よんつうち'],
@@ -225,6 +228,7 @@ export const BAND_TECHNIQUE_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'band-tech-half-time',
+    guidePath: 'guide/drum-patterns/',
     term: 'ハーフタイム（半テン）',
     reading: 'はーふたいむ',
     readingAliases: ['half time', '半テン'],

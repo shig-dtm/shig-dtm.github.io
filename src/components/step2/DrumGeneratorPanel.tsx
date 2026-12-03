@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Drum, Trash2 } from 'lucide-react';
+import { Drum, ExternalLink, Trash2 } from 'lucide-react';
 import { DRUM_PATTERNS, type DrumPatternId } from '@/lib/theory';
+import { guideHref } from '@/data/guideLinks';
 import { useProject } from '@/contexts/ProjectContext';
 
 /**
@@ -19,6 +20,16 @@ export default function DrumGeneratorPanel() {
       </h3>
       <p className="mb-2 text-[11px] text-slate-500">
         Kick=大太鼓、Snare=小太鼓、Hi-Hat=シンバル刻みに相当します。4・8小節目の末尾には自動でフィルイン（オカズ）が入ります。
+        {/* 各パターンの仕組みを解説した作曲ガイド記事への控えめな導線 */}
+        <a
+          href={guideHref('guide/drum-patterns/')}
+          target="_blank"
+          rel="noopener"
+          className="ml-1 inline-flex items-center gap-0.5 font-semibold text-cyan-accent hover:underline"
+        >
+          ドラムパターンの解説を読む
+          <ExternalLink size={11} />
+        </a>
       </p>
 
       <div className="mb-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3">

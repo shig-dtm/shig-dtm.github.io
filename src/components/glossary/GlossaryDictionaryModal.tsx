@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ExternalLink, Search, X } from 'lucide-react';
 import { useGlossary } from '@/contexts/GlossaryContext';
+import { guideHref } from '@/data/guideLinks';
 import type { GlossaryCategory, GlossaryGenre, GlossaryTerm } from '@/types';
 
 const CATEGORIES: GlossaryCategory[] = [
@@ -190,6 +191,20 @@ export default function GlossaryDictionaryModal() {
                                   </button>
                                 ))}
                             </dd>
+                          </div>
+                        )}
+                        {/* 用語の内容を詳しく扱う作曲ガイド記事がある場合だけ、控えめなテキストリンクを出す */}
+                        {term.guidePath && (
+                          <div>
+                            <a
+                              href={guideHref(term.guidePath)}
+                              target="_blank"
+                              rel="noopener"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-accent hover:underline"
+                            >
+                              作曲ガイドで詳しく読む
+                              <ExternalLink size={12} />
+                            </a>
                           </div>
                         )}
                       </dl>

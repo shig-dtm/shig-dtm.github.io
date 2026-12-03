@@ -22,6 +22,7 @@
     "e2e",
     "scripts",
     "src/lib/deepLink.ts",
-    "src/types/index.ts"
+    "src/types/index.ts",
+    "src/data/guideLinks.ts"
   ]
 }

@@ -4,7 +4,8 @@
 // ドラム＆フィルイン生成・対旋律＆ベースライン生成はPhase Bで追加予定。
 // ============================================================================
 
-import { Trash2 } from 'lucide-react';
+import { ExternalLink, Trash2 } from 'lucide-react';
+import { guideHref } from '@/data/guideLinks';
 import { useProject } from '@/contexts/ProjectContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import ChordTimeline from '@/components/step2/ChordTimeline';
@@ -87,6 +88,16 @@ export default function Tab2Parts() {
           <h3 className="mb-1 text-sm font-bold text-slate-100">対旋律＆動くベースライン生成</h3>
           <p className="mb-3 text-[11px] text-slate-500">
             対旋律はメロディの休符（空き拍）を自動検出し、コードトーン＋経過音でつなぎます。ベースラインはルート弾きに加え、次のコードへ向かうパッシングトーンで動きを出します。
+            {/* ベースラインの組み立て方を解説した作曲ガイド記事への控えめな導線 */}
+            <a
+              href={guideHref('guide/bassline/')}
+              target="_blank"
+              rel="noopener"
+              className="ml-1 inline-flex items-center gap-0.5 font-semibold text-cyan-accent hover:underline"
+            >
+              ベースラインの作り方を読む
+              <ExternalLink size={11} />
+            </a>
           </p>
           <div className="flex flex-wrap gap-2">
             <button

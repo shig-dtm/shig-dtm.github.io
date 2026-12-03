@@ -11,6 +11,7 @@ import type { GlossaryTerm } from '@/types';
 export const KAWAII_FUTURE_BASS_TERMS: GlossaryTerm[] = [
   {
     id: 'kfb-genre-overview',
+    guidePath: 'guide/kawaii-future-bass/',
     term: 'Kawaii Future Bass（ジャンル概論）',
     reading: 'かわいいふゅーちゃーべーす',
     readingAliases: ['kawaii future bass', 'kfb'],

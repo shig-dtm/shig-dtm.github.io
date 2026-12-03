@@ -45,6 +45,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'fill-in',
+    guidePath: 'guide/drum-patterns/',
     term: 'フィルイン',
     reading: 'ふぃるいん',
     category: 'リズム・演奏',
@@ -210,6 +211,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'tension-chord',
+    guidePath: 'guide/melody-notes/',
     term: 'テンションコード',
     reading: 'てんしょんこーど',
     category: '構成・アレンジ',
@@ -222,6 +224,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'avoid-note',
+    guidePath: 'guide/melody-notes/',
     term: 'アボイドノート',
     reading: 'あぼいどのーと',
     category: '構成・アレンジ',
@@ -288,6 +291,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'diatonic-chord',
+    guidePath: 'guide/degree/',
     term: 'ダイアトニックコード',
     reading: 'だいあとにっくこーど',
     category: '構成・アレンジ',
@@ -814,6 +818,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'chord-inversion',
+    guidePath: 'guide/slash-chords/',
     term: '転回形（コードインバージョン）',
     reading: 'てんかいけい',
     category: '構成・アレンジ',
