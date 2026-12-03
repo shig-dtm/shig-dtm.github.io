@@ -9,6 +9,7 @@ import { ExternalLink, Music2, Sparkles, Sun, Wand2 } from 'lucide-react';
 import { FAMOUS_PROGRESSIONS, type FamousProgressionId } from '@/types';
 import { ROOT_NAMES } from '@/lib/theory';
 import { useProject } from '@/contexts/ProjectContext';
+import { initialDeepLink } from '@/lib/deepLink';
 import ChordTimeline from './ChordTimeline';
 import NextChordSuggestionPanel from './NextChordSuggestionPanel';
 
@@ -30,7 +31,9 @@ export default function FamousProgressionTab({ showResult, onGenerated }: Famous
     setActiveTab,
   } = useProject();
 
-  const [progressionId, setProgressionId] = useState<FamousProgressionId>('oudou');
+  const [progressionId, setProgressionId] = useState<FamousProgressionId>(
+    initialDeepLink?.kind === 'famous' ? initialDeepLink.id : 'oudou',
+  );
   const [keyPitchClass, setKeyPitchClass] = useState(0); // C
 
   const handleGenerate = () => {

@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { INDEX_PAGE } from './content';
 import { ogImageFile } from './render';
+import { parseDeepLink } from '../src/lib/deepLink';
 
 describe('guide pages', () => {
   const files = renderGuideFiles({});
@@ -50,5 +51,17 @@ describe('guide pages', () => {
     const html = files['guide/oudou/index.html'];
     expect(html).toContain('https://shig-dtm.github.io/og/guide-oudou.png');
     expect(html).toContain('summary_large_image');
+  });
+
+  it('"try it in the tool" links use progression/mood ids the app understands', () => {
+    const files = renderGuideFiles({});
+    let count = 0;
+    for (const [name, html] of Object.entries(files)) {
+      for (const [, query] of html.matchAll(/href="\/\?((?:progression|mood)=[^"]*)"/g)) {
+        count++;
+        expect(parseDeepLink('?' + query.replace(/&amp;/g, '&')), `${name}: ${query}`).not.toBeNull();
+      }
+    }
+    expect(count).toBe(7);
   });
 });

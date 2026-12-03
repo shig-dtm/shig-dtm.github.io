@@ -97,8 +97,21 @@ export function keyTable(steps: ProgressionStep[], caption: string): string {
 }
 
 /** ツールへの誘導ボックス */
-export function toolCta(text: string): string {
-  return `<aside class="cta"><p>${text}</p><a class="button" href="/?utm_source=guide" >${SITE_NAME}を開く（無料）</a></aside>`;
+/**
+ * 記事末尾の「ツールで試す」案内。
+ * tryIt を渡すと、その進行・雰囲気を選んだ状態でツールが開くリンクになる（アプリ側は src/lib/deepLink.ts が読む）。
+ *   { progression: 'oudou' } → 「有名進行から生成」タブで王道進行を選択
+ *   { mood: 'lofi_chill' }   → 「雰囲気から生成」タブでその雰囲気を選択
+ */
+export function toolCta(
+  text: string,
+  tryIt?: { label: string } & ({ progression: string } | { mood: string }),
+): string {
+  if (!tryIt) {
+    return `<aside class="cta"><p>${text}</p><a class="button" href="/?utm_source=guide">${SITE_NAME}を開く（無料）</a></aside>`;
+  }
+  const param = 'progression' in tryIt ? `progression=${tryIt.progression}` : `mood=${tryIt.mood}`;
+  return `<aside class="cta"><p>${text}</p><a class="button" href="/?${param}&amp;utm_source=guide">${escapeHtml(tryIt.label)}をツールで試す（無料）</a></aside>`;
 }
 
 /**

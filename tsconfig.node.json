@@ -6,7 +6,22 @@
     "skipLibCheck": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    }
   },
-  "include": ["vite.config.ts", "guide", "vitest.config.ts", "playwright.config.ts", "e2e", "scripts"]
+  "include": [
+    "vite.config.ts",
+    "guide",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "e2e",
+    "scripts",
+    "src/lib/deepLink.ts",
+    "src/types/index.ts"
+  ]
 }

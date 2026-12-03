@@ -318,7 +318,7 @@ ${progressionStrip(KFB_EXAMPLE)}
 </ul>
 <p>Drop の直前に、一瞬だけ音を止める「ブレイク」を入れると、Drop の迫力が何倍にも感じられます。</p>
 
-${toolCta('「DTM作曲支援ラボ」では、雰囲気タグ「Kawaii Future Bass」を選ぶだけでコード進行と伴奏を生成できます。「1曲まるごと構成」には、Verse・Build-up・Dropを組み合わせたKawaii Future Bassのプリセットもあります。')}
+${toolCta('「DTM作曲支援ラボ」では、雰囲気タグ「Kawaii Future Bass」を選ぶだけでコード進行と伴奏を生成できます。「1曲まるごと構成」には、Verse・Build-up・Dropを組み合わせたKawaii Future Bassのプリセットもあります。', { mood: 'kawaii_future_bass', label: 'Kawaii Future Bassの雰囲気' })}
 `,
 };
 
