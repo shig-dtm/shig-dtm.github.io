@@ -8,6 +8,7 @@ import { INDEX_PAGE } from './content';
 import { ogImageFile } from './render';
 import { TOOLS } from './tools';
 import { parseDeepLink } from '../src/lib/deepLink';
+import { findKey, keyName } from './tools/key-finder/logic';
 
 describe('guide pages', () => {
   const files = renderGuideFiles({});
@@ -113,5 +114,45 @@ describe('guide pages', () => {
       }
     }
     expect(count).toBe(7);
+  });
+
+  it('links to tools point at existing tool pages, and every article links to a tool', () => {
+    const toolPaths = new Set(TOOLS.map((t) => `/${t.page.path}`));
+    for (const [name, html] of Object.entries(files)) {
+      if (!name.endsWith('.html')) continue;
+      for (const [, href] of html.matchAll(/href="(\/tools\/[^"]*)"/g)) {
+        const path = href.split(/[?#]/)[0];
+        if (path === '/tools/') continue;
+        expect(toolPaths.has(path), `${name} → ${href}`).toBe(true);
+        // クエリの区切りは &amp; で書く（生の & は HTML として不正）
+        expect(href, `${name} → ${href}`).not.toMatch(/&(?!amp;)/);
+      }
+    }
+    for (const a of ARTICLES) {
+      const body = files[`${a.path}index.html`].split('<article>')[1].split('</article>')[0];
+      const linked = [...body.matchAll(/href="(\/tools\/[^"?#]+\/)/g)].map((m) => m[1]);
+      expect(linked.filter((p) => toolPaths.has(p)).length, a.path).toBeGreaterThan(0);
+    }
+  });
+
+  it('key finder links from articles open on the key the article describes', () => {
+    const expected: Record<string, { chords: string; key: string }> = {
+      'guide/degree/': { chords: 'C F G C', key: 'C メジャー' },
+      'guide/chord-progression-basics/': { chords: 'CM7 Am7 Dm7 G7', key: 'C メジャー' },
+      'guide/secondary-dominant/': { chords: 'C D7 G7 C', key: 'C メジャー' },
+      'guide/borrowed-chords/': { chords: 'C F Fm C', key: 'C メジャー' },
+    };
+    for (const [path, { chords, key }] of Object.entries(expected)) {
+      const html = files[`${path}index.html`];
+      const m = html.match(/href="\/tools\/key-finder\/\?chords=([^"]*)"/);
+      expect(m, path).not.toBeNull();
+      const decoded = decodeURIComponent(m![1]);
+      expect(decoded).toBe(chords);
+      expect(keyName(findKey(decoded).ranking[0].key)).toBe(key);
+    }
+    const sd = findKey('C D7 G7 C').ranking[0].analyses[1];
+    expect(sd.role).toBe('セカンダリードミナント（V行き）');
+    const bo = findKey('C F Fm C').ranking[0].analyses[2];
+    expect(bo.role).toBe('借用和音（サブドミナントマイナー）');
   });
 });

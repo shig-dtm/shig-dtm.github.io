@@ -5,7 +5,7 @@
 // 手書きするのはキーCの例だけにしている（手書きの表による綴り間違いを防ぐため）。
 // ============================================================================
 
-import { CATEGORY_LABEL, keyTable, note, progressionStrip, toolCta, type GuideCategory, type GuidePage } from './render';
+import { CATEGORY_LABEL, keyTable, note, progressionStrip, relatedTool, toolCta, type GuideCategory, type GuidePage } from './render';
 import { EXTRA_ARTICLES } from './content-extra';
 import { MORE_ARTICLES } from './content-more';
 import { TOOLS, toolCard } from './tools';
@@ -63,6 +63,7 @@ const degreePage: GuidePage = {
     'コード進行でよく見る「IV→V→IIIm→VIm」のような度数（ディグリー）表記の読み方を、DTM初心者向けに解説。ダイアトニックコードの一覧（全12キー）と、トニック・サブドミナント・ドミナントの役割も紹介します。',
   summary: '「IV→V→IIIm→VIm」の読み方。ダイアトニックコード全12キー表と、コードの3つの役割。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">コード進行の解説でよく見る「IV→V→IIIm→VIm」のようなローマ数字。これは<strong>度数（ディグリー）表記</strong>と呼ばれ、キーに関係なく進行の形を表すための書き方です。読めるようになると、有名な進行をどのキーにも持っていけるようになります。</p>
@@ -93,6 +94,12 @@ ${progressionStrip(DIATONIC)}
 <h3>全12キーのダイアトニックコード表</h3>
 <p>カッコ内は、同じ調号を使う短調（平行調）です。たとえばキーCとAmは同じダイアトニックコードを使います。</p>
 ${keyTable(DIATONIC, 'メジャーキーごとのダイアトニックコード（三和音）')}
+${relatedTool({
+  href: '/tools/scale-chart/',
+  params: { root: '0', scale: 'major' },
+  name: 'スケール・コード早見表',
+  text: 'キーを選ぶと、スケールの音・鍵盤図・ダイアトニックコード（セブンス付きも）をまとめて表示します。マイナーや教会旋法にも対応しています。',
+})}
 
 <h2>コードの3つの役割</h2>
 <p>ダイアトニックコードは、働きによって大きく3つのグループに分けられます。</p>
@@ -102,6 +109,12 @@ ${keyTable(DIATONIC, 'メジャーキーごとのダイアトニックコード�
 <li><strong>ドミナント（D）</strong>：V・VIIdim。緊張感があり、トニック（特に I）に戻りたくなる響き。</li>
 </ul>
 <p>「S→D→T」の流れ（例: <code>IV→V→I</code>）は、もっとも基本的な「解決する」動きです。有名な進行の多くは、この流れを少しずらしたり、置き換えたりして作られています。たとえば王道進行 <code>IV→V→IIIm→VIm</code> は、V のあとに I ではなく同じトニック仲間の IIIm に進むことで、解決しきらない切なさを生んでいます。</p>
+${relatedTool({
+  href: '/tools/key-finder/',
+  params: { chords: 'C F G C' },
+  name: 'キー判定ツール',
+  text: 'コード進行を入力すると、キーを推定して各コードの度数と役割（トニック・サブドミナント・ドミナント）を表示します。手持ちの進行で試してみてください。',
+})}
 
 ${toolCta('「DTM作曲支援ラボ」では、雰囲気を選ぶだけでコード進行を自動生成し、好きなキーに移調してMIDIで書き出せます。度数の考え方を、実際の音で確かめてみてください。')}
 `,
@@ -114,6 +127,7 @@ const oudouPage: GuidePage = {
     'J-POPやアニソンのサビで定番の「王道進行（IVM7→V7→IIIm7→VIm）」を解説。切なさと高揚感が出る理由、全12キーのコード表、DTMで使うときのアレンジのコツを紹介します。',
   summary: 'J-POP・アニソンのサビの定番。切なさと高揚感が出る理由と、全キー表・アレンジのコツ。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'progressions',
   body: `
 <p class="lead">J-POPやアニソンのサビで、とにかくよく使われるコード進行が<strong>王道進行</strong>です。「切ないのに盛り上がる」という独特の雰囲気があり、聴けば「あ、この感じ」と分かる人も多いはずです。</p>
@@ -137,6 +151,7 @@ ${note('<p>ローマ数字の読み方が分からない場合は、先に<a hre
 <h2>全12キーのコード表</h2>
 <p>使いたいキーの行をそのまま打ち込めば、王道進行になります。カッコ内は平行調です。</p>
 ${keyTable(OUDOU, '王道進行（IVM7→V7→IIIm7→VIm）のキー別コード')}
+${relatedTool({ href: '/tools/transpose/', name: '移調ツール', text: '王道進行のコード譜を、好きなキーに移調できます（カポの位置の早見表付き）。' })}
 
 <h2>DTMで使うときのコツ</h2>
 <h3>8小節目で I に着地させる</h3>
@@ -159,6 +174,7 @@ const komuroPage: GuidePage = {
     '90年代J-POPで多用された「小室進行（VIm→IV→V→I）」を解説。マイナーから始まって明るく解決する仕組み、全12キーのコード表、ダンスミュージックやDTMでのアレンジのコツを紹介します。',
   summary: 'マイナーから始まり明るく解決する、哀愁と疾走感の進行。全キー表とアレンジのコツ。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'progressions',
   body: `
 <p class="lead"><strong>小室進行</strong>は、90年代のJ-POPで多用された、哀愁と疾走感をあわせ持つコード進行です。今でもアニソンやボカロ曲、ダンスミュージックで定番として使われています。</p>
@@ -180,6 +196,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 
 <h2>全12キーのコード表</h2>
 ${keyTable(KOMURO, '小室進行（VIm→IV→V→I）のキー別コード')}
+${relatedTool({ href: '/tools/transpose/', name: '移調ツール', text: '小室進行のコード譜を、好きなキーに移調できます（カポの位置の早見表付き）。' })}
 
 <h2>同じ4つのコードでも、並べ方で印象が変わる</h2>
 <p>小室進行で使う I・IV・V・VIm の4つは、ポップスでもっともよく使われるコードです。並べる順番を変えるだけで、雰囲気が大きく変わります。</p>
@@ -230,6 +247,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 
 <h2>全12キーのコード表</h2>
 ${keyTable(MARUSA, '丸サ進行（IVM7→III7→VIm7→Vm7→I7）のキー別コード')}
+${relatedTool({ href: '/tools/transpose/', name: '移調ツール', text: '丸サ進行のコード譜を、好きなキーに移調できます（カポの位置の早見表付き）。' })}
 
 <h2>DTMで使うときのコツ</h2>
 <h3>セブンスは必ず入れる</h3>
@@ -280,6 +298,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 
 <h2>全12キーのコード表</h2>
 ${keyTable(CANON, 'カノン進行（I→V→VIm→IIIm→IV→I→IV→V）のキー別コード')}
+${relatedTool({ href: '/tools/transpose/', name: '移調ツール', text: 'カノン進行のコード譜を、好きなキーに移調できます。<code>G/B</code> のような分数コードも、ベース音ごと移調します。' })}
 
 <h2>DTMで使うときのコツ</h2>
 <h3>まずは転回形のベースを打ち込む</h3>

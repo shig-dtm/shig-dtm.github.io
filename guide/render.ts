@@ -162,6 +162,23 @@ export function drumGrid(caption: string, rows: { name: string; hits: string }[]
   )}</caption><thead><tr><th scope="col">パート</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+/**
+ * 記事の途中に置く、便利ツール（/tools/◯◯/）への小さな案内。
+ *   href   … ツールのパス（例: '/tools/key-finder/'）
+ *   params … URL に付ける値（例: { chords: 'C F Fm C' }）。エンコードと &amp; の処理はここで行う
+ *   name   … ツール名（リンクの文字）
+ *   text   … 説明（HTML 可）
+ */
+export function relatedTool(opts: { href: string; params?: Record<string, string>; name: string; text: string }): string {
+  const query = Object.entries(opts.params ?? {})
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+    .join('&amp;');
+  const href = query ? `${opts.href}?${query}` : opts.href;
+  return `<aside class="tool-link"><span class="tool-link-label">便利ツール</span><p><a href="${href}">${escapeHtml(
+    opts.name
+  )}</a>：${opts.text}</p></aside>`;
+}
+
 export function note(html: string): string {
   return `<aside class="note">${html}</aside>`;
 }
@@ -208,6 +225,10 @@ tbody th{font-weight:700}
 .minor{font-weight:400;color:var(--muted);font-size:12px}
 .note{background:var(--amber-soft);border-left:4px solid var(--amber);padding:12px 14px;border-radius:6px;margin:16px 0;font-size:15px}
 .note p:last-child{margin-bottom:0}
+.tool-link{display:flex;align-items:baseline;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:16px 0;font-size:15px;line-height:1.7}
+.tool-link p{margin:0}
+.tool-link a{font-weight:700}
+.tool-link-label{flex-shrink:0;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;line-height:1.7}
 .cta{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px;margin:32px 0;text-align:center}
 .cta p{margin:0 0 12px}
 .button{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
@@ -219,7 +240,7 @@ tbody th{font-weight:700}
 .related{margin-top:40px}
 .site-footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center;padding:20px 16px}
 .site-footer a{color:var(--muted)}
-@media (max-width:480px){h1{font-size:22px}h2{font-size:18px}.chord{min-width:56px}.chord .name{font-size:15px}}
+@media (max-width:480px){h1{font-size:22px}h2{font-size:18px}.chord{min-width:56px}.chord .name{font-size:15px}.tool-link{flex-direction:column;align-items:flex-start;gap:4px}}
 `;
 
 function gaSnippet(id: string): string {

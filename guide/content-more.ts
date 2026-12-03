@@ -4,7 +4,7 @@
 // Lo-Fi／シティポップのコード進行。キー別の表は guide/theory.ts で機械的に綴る。
 // ============================================================================
 
-import { keyTable, note, progressionStrip, toolCta, type GuidePage } from './render';
+import { keyTable, note, progressionStrip, relatedTool, toolCta, type GuidePage } from './render';
 import type { ProgressionStep } from './theory';
 
 const PUBLISHED = '2026-12-02';
@@ -24,6 +24,7 @@ export const progressionBasicsPage: GuidePage = {
     'コード進行を自分で作るための基本手順を、DTM初心者向けに解説。キーの決め方、ダイアトニックコードの選び方、トニック・サブドミナント・ドミナントの並べ方、代理コードでの置き換え、セブンスで色を付ける方法まで紹介します。',
   summary: 'キー決め→3つの役割で並べる→置き換え→セブンス。ゼロからコード進行を作る手順。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">有名な進行をなぞるだけでなく、<strong>自分でコード進行を組み立てられる</strong>ようになると、作曲の自由度が一気に上がります。ここでは、理論を最小限に絞った5つの手順を紹介します。</p>
@@ -58,6 +59,12 @@ ${progressionStrip([step(5, 'min'), step(1, 'min'), step(4, 'maj'), step(0, 'maj
 <p>骨組みができたら、コードに7th（セブンス）を足して響きを豊かにします。ダイアトニックコードに7thを足すと、キーCでは <code>CM7・Dm7・Em7・FM7・G7・Am7・Bm7(♭5)</code> になります。</p>
 ${progressionStrip([step(0, 'maj7'), step(5, 'min7'), step(1, 'min7'), step(4, 'dom7')])}
 <p>この <code>IM7→VIm7→IIm7→V7</code> は、ジャズやポップスで定番の「イチ・ロク・ニー・ゴー」と呼ばれる形です。V7 で終わるので、最初の IM7 に自然に戻ってループできます。</p>
+${relatedTool({
+  href: '/tools/key-finder/',
+  params: { chords: 'CM7 Am7 Dm7 G7' },
+  name: 'キー判定ツール',
+  text: '作った進行を入力すると、キーと各コードの度数・役割を表示します。狙いどおりの流れになっているかの確認に使えます。',
+})}
 
 <h2>迷ったときのチェックポイント</h2>
 <ul>
@@ -81,6 +88,7 @@ export const borrowedChordsPage: GuidePage = {
     '同主調（同じ主音の短調）からコードを借りる「借用和音」を解説。サブドミナントマイナー（IVm）の切ない響き、♭VI→♭VII→Iの壮大な進行、全12キーの借用和音の早見表、DTMでの使い方を紹介します。',
   summary: '短調からコードを借りて、切なさや壮大さを足すテクニック。IVm・♭VI・♭VII の早見表つき。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">明るい長調の曲に、ふと切なさや懐かしさを混ぜたいときに使えるのが<strong>借用和音</strong>です。J-POPのバラードからアニメ・ゲーム音楽まで、幅広く使われています。</p>
@@ -105,6 +113,12 @@ export const borrowedChordsPage: GuidePage = {
 <p>借用和音の中で、もっともよく使われるのが <strong>IVm</strong>（キーCなら Fm）です。<strong>IV→IVm→I</strong> と進むと、胸がきゅっとなるような切なさが生まれます。</p>
 ${progressionStrip([step(3, 'maj'), step(3, 'min'), step(0, 'maj')])}
 <p>秘密は、内側の音の動きです。F（ファ・<strong>ラ</strong>・ド）→ Fm（ファ・<strong>ラ♭</strong>・ド）→ C（ド・ミ・<strong>ソ</strong>）と、ラ→ラ♭→ソ が半音ずつ下がっていきます。この下降が、ため息のような響きを作ります。サビの終わりや、曲のエンディングで特に効果的です。</p>
+${relatedTool({
+  href: '/tools/key-finder/',
+  params: { chords: 'C F Fm C' },
+  name: 'キー判定ツール',
+  text: 'コード進行を入力すると、Fm のようなキーの外のコードを「借用和音（サブドミナントマイナー）」と見分けて表示します。',
+})}
 
 <h2>♭VI→♭VII→I：壮大に盛り上げる</h2>
 <p>♭VI（A♭）から ♭VII（B♭）を経て I（C）へ、ルートが全音ずつ上がっていく進行です。ゲーム音楽やアニメのクライマックスで聴くような、<strong>壮大で勝利感のある</strong>響きになります。</p>
@@ -138,6 +152,7 @@ export const slashChordsPage: GuidePage = {
     '「C/E」「F/G」のような分数コード（オンコード）の読み方と、転回形との関係を解説。なめらかな下降ベース、ペダルポイント、IV/V（F/G）のおしゃれなドミナントなど、DTMですぐ使える分数コードの使い方を紹介します。',
   summary: '「C/E」の読み方と、ベースラインをなめらかにする・おしゃれにする分数コードの使い方。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">コード譜でときどき見かける「C/E」や「F/G」。これは<strong>分数コード</strong>（オンコード）と呼ばれ、ベースラインをなめらかにしたり、おしゃれな響きを作ったりするのに欠かせない書き方です。</p>
@@ -189,6 +204,11 @@ export const slashChordsPage: GuidePage = {
 <li><strong>ベースのトラックで指定する</strong>：コードのトラックはそのままにして、ベースのトラックで分数の下の音を弾けば、分数コードになります。</li>
 <li><strong>コード伴奏の最低音にも注意</strong>：ピアノの左手がルートを弾いていると、ベースの音とぶつかることがあります。分数コードの場所では、伴奏の低い音を省くか合わせましょう。</li>
 </ul>
+${relatedTool({
+  href: '/tools/transpose/',
+  name: '移調ツール',
+  text: '<code>G/B</code> や <code>F/G</code> のような分数コードも、ベース音ごと好きなキーに移調できます。',
+})}
 
 ${toolCta('「DTM作曲支援ラボ」の冒険度スライダーを上げると、分数コードを交えた進行も自動で生成されます。ベースの動きの違いを、実際の音で聴き比べてみてください。')}
 `,
@@ -203,6 +223,7 @@ export const modulationPage: GuidePage = {
     '曲の途中でキーを変える「転調」のやり方を、DTM初心者向けに解説。J-POPで定番のラスサビの半音上げ・全音上げ、新しいキーのV7を挟む方法、共通のコードを経由する方法と、転調するときのメロディの注意点を紹介します。',
   summary: 'ラスサビの半音上げなど、曲を盛り上げる転調の3つのやり方と注意点。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">最後のサビで、ふっと景色が明るくなるように盛り上がる。J-POPでおなじみのこの演出は、<strong>転調</strong>（曲の途中でキーを変えること）によるものです。</p>
@@ -213,6 +234,11 @@ export const modulationPage: GuidePage = {
 <li>半音上げ：キーC → キーD♭（すべての音を1つ右の鍵盤へ）</li>
 <li>全音上げ：キーC → キーD（すべての音を2つ右の鍵盤へ）</li>
 </ul>
+${relatedTool({
+  href: '/tools/transpose/',
+  name: '移調ツール',
+  text: 'サビのコード譜を貼り付けて、半音上・全音上などに移調できます。転調先のコードを確かめるときに便利です。',
+})}
 
 <h2>転調のやり方1：そのまま切り替える</h2>
 <p>前のセクションの最後でいったん音を止めたり、ドラムのフィルインを入れたりして、<strong>次の小節からいきなり新しいキーにする</strong>方法です。シンプルですが、勢いがあり、ラスサビの転調ではよく使われます。</p>
@@ -294,6 +320,11 @@ ${progressionStrip([step(0, 'maj7'), step(5, 'min7'), step(1, 'min7'), step(4, '
 <li><strong>高音を削る</strong>：ローパスフィルターで高音を少し落とすと、こもった温かい音になります。</li>
 <li><strong>ノイズと揺れを足す</strong>：レコードのパチパチというノイズや、音程がわずかに揺れるエフェクトで、古びた質感を出します。</li>
 </ul>
+${relatedTool({
+  href: '/tools/delay-calc/',
+  name: 'ディレイタイム計算',
+  text: 'BPMから、テンポに合ったディレイタイムやリバーブの長さの目安を計算できます。ゆったりしたテンポでも、エレピの残響を曲になじませやすくなります。',
+})}
 
 <h2>リズムの打ち込み</h2>
 <ul>
@@ -315,6 +346,7 @@ export const citypopPage: GuidePage = {
     'シティポップで使われるコード進行を解説。M7・9thの響き、IV/V（分数コード）、丸サ進行、ツーファイブなど定番のパターンと、エレピ・カッティングギター・ベース・ブラスの音作り、16ビートのリズムのコツを紹介します。',
   summary: '80年代風のおしゃれなコード進行と、エレピ・カッティング・16ビートの作り方。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'production',
   body: `
 <p class="lead"><strong>シティポップ</strong>は、1970年代後半〜80年代の日本で生まれた、都会的で洗練された雰囲気のポップスです。近年は海外でも再評価され、今のJ-POPやボカロ曲にもその要素が多く取り入れられています。</p>
@@ -345,6 +377,11 @@ ${progressionStrip([step(3, 'maj7'), step(2, 'min7'), step(5, 'min7')])}
 <li><strong>ベース</strong>：16分音符のシンコペーションを多用した、よく動くベースライン（<a href="/guide/bassline/">ベースラインの作り方</a>も参照）。</li>
 <li><strong>ブラス</strong>：短く「パッ」と鳴らすブラスセクションで、華やかなアクセントを付けます。</li>
 </ul>
+${relatedTool({
+  href: '/tools/delay-calc/',
+  name: 'ディレイタイム計算',
+  text: 'BPMから、ギターやエレピに掛けるディレイタイムと、リバーブの長さの目安を計算できます。',
+})}
 
 <h2>リズムの打ち込み</h2>
 <ul>

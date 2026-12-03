@@ -4,7 +4,7 @@
 // 有名進行の記事は guide/content.ts。キー別の表は guide/theory.ts で機械的に綴る。
 // ============================================================================
 
-import { drumGrid, keyTable, note, progressionStrip, toolCta, type GuidePage } from './render';
+import { drumGrid, keyTable, note, progressionStrip, relatedTool, toolCta, type GuidePage } from './render';
 import type { ProgressionStep } from './theory';
 
 const PUBLISHED = '2026-12-01';
@@ -39,6 +39,7 @@ export const secondaryDominantPage: GuidePage = {
     'セカンダリードミナント（V7/VImなど）の仕組みを、DTM初心者向けに解説。どのコードの前に置けばいいかの早見表（全12キー）、王道進行・丸サ進行での使われ方、メロディの注意点を紹介します。',
   summary: '「次のコードへ強く引っ張る」7thコードの作り方。早見表（全12キー）と使いどころ。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">コード進行が単調に感じるとき、一番手軽に「ドラマチックさ」を足せるのが<strong>セカンダリードミナント</strong>です。丸サ進行のおしゃれさや、J-POPのサビ前の盛り上がりにも、この仕組みが使われています。</p>
@@ -80,6 +81,12 @@ ${progressionStrip(OUDOU_WITH_III7)}
 <h3>II7→V7→I（ドッペルドミナント）</h3>
 <p>V の前に置く II7（V7/V）は、特に<strong>ドッペルドミナント</strong>と呼ばれます。曲の終わりやサビ前で「ここから解決するぞ」という予告感を強く出せます。</p>
 ${progressionStrip(DOPPEL)}
+${relatedTool({
+  href: '/tools/key-finder/',
+  params: { chords: 'C D7 G7 C' },
+  name: 'キー判定ツール',
+  text: 'コード進行を入力すると、キーの外のコードを「セカンダリードミナント（V行き）」のように見分けて表示します。この <code>C→D7→G7→C</code> も、そのまま判定できます。',
+})}
 
 <h2>DTMで使うときのコツ</h2>
 <ul>
@@ -99,6 +106,7 @@ export const melodyNotesPage: GuidePage = {
     'メロディがコードと合わない原因と、音の選び方を解説。コードトーン・テンション・アボイドノートの違いと、キーCの主要コードでの一覧表、強拍・弱拍での使い分けを紹介します。',
   summary: 'メロディが「なんか変」になる原因と、コードに合う音の選び方。キーCの一覧表つき。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'basics',
   body: `
 <p class="lead">「メロディを打ち込んだけど、なんだか伴奏と合っていない気がする」。そんなときは、コードに対する<strong>メロディの音の役割</strong>を知ると、原因がすぐに分かるようになります。</p>
@@ -127,6 +135,12 @@ export const melodyNotesPage: GuidePage = {
 <tr><th scope="row">Am7（VIm）</th><td>A・C・E・G</td><td>B（9th）・D（11th）</td><td>F</td></tr>
 </tbody></table></div>
 ${note('<p>※ Dm7 の B は、理論書や流派によってテンション（13th）とする場合と、アボイドノートとする場合があります。B は F とトライトーンを作り、G7 のような響きに寄ってしまうためです。迷ったら、実際に鳴らして判断しましょう。</p>')}
+${relatedTool({
+  href: '/tools/scale-chart/',
+  params: { root: '0', scale: 'major' },
+  name: 'スケール・コード早見表',
+  text: 'キーC以外のスケールの音と、ダイアトニックコード（セブンス付き）を鍵盤図つきで確認できます。',
+})}
 
 <h2>強拍と弱拍で使い分ける</h2>
 <p>アボイドノートは「絶対に使ってはいけない音」ではありません。問題になるのは、<strong>強拍（1拍目・3拍目など）で長く伸ばしたとき</strong>です。</p>
@@ -151,6 +165,7 @@ export const drumPatternsPage: GuidePage = {
     'DTMでのドラム打ち込みの基本を初心者向けに解説。8ビート・四つ打ち・ハーフタイムの基本パターンを図で紹介し、フィルインの入れ方、ベロシティで人間らしくするコツ、GM規格のドラムの音の割り当ても説明します。',
   summary: '8ビート・四つ打ち・ハーフタイムの基本パターンを図で。フィルインと人間らしさのコツ。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'production',
   body: `
 <p class="lead">ドラムは、曲のノリとジャンル感をほぼ決めてしまうパートです。ここでは、ポップス・ロック・EDMでよく使われる<strong>3つの基本パターン</strong>を、打ち込む位置が分かる図で紹介します。</p>
@@ -201,6 +216,12 @@ ${drumGrid('ハーフタイムの基本形', [
 <li><strong>ハイハットとシンバルは同時に鳴らさない</strong>：実際のドラマーは手が2本なので、クラッシュを叩く瞬間はハイハットを抜くと自然です。</li>
 </ul>
 
+${relatedTool({
+  href: '/tools/delay-calc/',
+  name: 'ディレイタイム計算',
+  text: '曲のBPMから、8分・16分などの音符の長さ（ms）を計算できます。スネアに掛けるディレイやリバーブの長さを、テンポに合わせたいときに使えます。',
+})}
+
 <h2>DAWでのドラムの音の割り当て</h2>
 <p>多くのドラム音源は、GM（General MIDI）という規格に沿って、鍵盤ごとに音が割り当てられています。</p>
 <div class="table-wrap"><table>
@@ -227,6 +248,7 @@ export const basslinePage: GuidePage = {
     'DTM初心者向けにベースラインの作り方を解説。ルート音の白玉から、8分刻み、オクターブ、5度、経過音（アプローチノート）、転回形を使った下降ラインまで、段階的に動きを付ける方法と、低音がこもらないための注意点を紹介します。',
   summary: 'ルート弾きから少しずつ動きを足していく5ステップ。低音がこもらないための注意点も。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'production',
   body: `
 <p class="lead">ベースは、コードの土台とリズムの両方を支えるパートです。いきなり複雑なフレーズを考える必要はありません。<strong>ルート音から始めて、少しずつ動きを足していく</strong>のが、失敗しないベースラインの作り方です。</p>
@@ -243,6 +265,12 @@ export const basslinePage: GuidePage = {
 <li><strong>オクターブ</strong>：ルート音と1オクターブ上を交互に弾くと、ダンスミュージックらしい跳ねたノリになります（例: F・高いF・F・高いF）。</li>
 <li><strong>5度</strong>：ルート音の5度上（F なら C、G なら D）は、どのコードともぶつかりにくい便利な音です。ルート→5度→ルート…と動かすと、カントリーやロックンロール風の動きになります。</li>
 </ul>
+${relatedTool({
+  href: '/tools/scale-chart/',
+  params: { root: '0', scale: 'major' },
+  name: 'スケール・コード早見表',
+  text: 'キーごとのスケールの音とダイアトニックコードを一覧できます。ほかのキーで、ルート・5度や経過音に使える音を確かめるときに便利です。',
+})}
 
 <h2>ステップ4：次のコードへ「近づく」音を入れる</h2>
 <p>小節の最後の音を、<strong>次のコードのルート音の隣の音</strong>にすると、なめらかに次のコードへつながります。これをアプローチノート（経過音）と呼びます。</p>
@@ -280,6 +308,7 @@ export const kawaiiFutureBassPage: GuidePage = {
     'キラキラでかわいいEDM「Kawaii Future Bass」の作り方を、DTM初心者向けに解説。よく使われるコード進行（丸サ進行など）、うねるシンセコードやボーカルチョップの音作り、ハーフタイムのリズム、Build-upとDropの曲構成を紹介します。',
   summary: 'キラキラ系EDMの作り方。コード進行、うねるシンセ、ボーカルチョップ、曲構成の基本。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'production',
   body: `
 <p class="lead"><strong>Kawaii Future Bass</strong>は、キラキラした明るいシンセと、細かく刻んだかわいい声ネタが特徴のEDMのジャンルです。フューチャーベースというジャンルの中でも、特にポップで甘い雰囲気のものを指して使われます。</p>
@@ -307,6 +336,11 @@ ${progressionStrip(KFB_EXAMPLE)}
 
 <h3>キラキラ系の音色</h3>
 <p>ベル、グロッケン、短く切れるプラック系のシンセを、コードの上に高い音域で重ねます。リバーブを深めにかけると、空間がきらめくような印象になります。</p>
+${relatedTool({
+  href: '/tools/delay-calc/',
+  name: 'ディレイタイム計算',
+  text: 'BPMから、付点8分などのディレイタイムやリバーブの長さの目安を計算できます。テンポに合ったディレイ・リバーブで、キラキラ感を広げましょう。',
+})}
 
 <h2>曲構成：Build-upとDrop</h2>
 <p>EDMは、歌ものの「Aメロ・Bメロ・サビ」とは少し違う構成で作られることが多いです。</p>
