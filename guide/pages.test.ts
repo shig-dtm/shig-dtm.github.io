@@ -31,13 +31,62 @@ describe('guide pages', () => {
     for (const a of ARTICLES) expect(a.category).toBeDefined();
   });
 
+  // 内部リンク（/guide/… /about/ など）の行き先が出力ファイルに存在するかを確かめる
+  function expectInternalLinksResolve(name: string, html: string) {
+    for (const [, target] of html.matchAll(/href="\/((?:guide|about|privacy|terms)\/[^"#?]*)"/g)) {
+      expect(files[`${target}index.html`], `${name} → /${target}`).toBeDefined();
+    }
+  }
+
   it('only links to guide pages that exist', () => {
     for (const [name, html] of Object.entries(files)) {
       if (!name.endsWith('.html')) continue;
-      for (const [, target] of html.matchAll(/href="\/((?:guide|about|privacy|terms)\/[^"#?]*)"/g)) {
-        expect(files[`${target}index.html`], `${name} → /${target}`).toBeDefined();
-      }
+      expectInternalLinksResolve(name, html);
     }
+  });
+
+  it('articles carry Article and BreadcrumbList JSON-LD matching the crumbs', () => {
+    const html = files['guide/oudou/index.html'];
+    const m = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+    expect(m).not.toBeNull();
+    const data = JSON.parse(m![1]);
+    const graph: Record<string, any>[] = data['@graph'];
+    const article = graph.find((n) => n['@type'] === 'Article')!;
+    expect(article.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(article.image).toBe('https://shig-dtm.github.io/og/guide-oudou.png');
+    const items = graph.find((n) => n['@type'] === 'BreadcrumbList')!.itemListElement;
+    expect(items.map((i: any) => i.position)).toEqual([1, 2, 3]);
+    expect(items.map((i: any) => i.item)).toEqual([
+      'https://shig-dtm.github.io/',
+      'https://shig-dtm.github.io/guide/',
+      'https://shig-dtm.github.io/guide/oudou/',
+    ]);
+    // 表示されるパンくずにも同じ名前が並んでいる
+    const nav = html.match(/<nav class="crumbs"[^>]*>(.*?)<\/nav>/s)![1];
+    for (const i of items) expect(nav).toContain(i.name);
+    for (const p of [INDEX_PAGE, ...SITE_PAGES]) expect(files[`${p.path}index.html`]).toContain('"BreadcrumbList"');
+  });
+
+  it('sitemap has a lastmod for every url', () => {
+    const xml = files['sitemap.xml'];
+    const urls = [...xml.matchAll(/<url>(.*?)<\/url>/g)].map((m) => m[1]);
+    expect(urls.length).toBe(1 + 1 + ARTICLES.length + SITE_PAGES.length);
+    for (const u of urls) expect(u, u).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  });
+
+  it('emits a noindex 404 page that is not in the sitemap and whose links resolve', () => {
+    const html = files['404.html'];
+    expect(html).toBeDefined();
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).toContain('見つかりません');
+    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/guide/"');
+    for (const a of ARTICLES) expect(html).toContain(`href="/${a.path}"`);
+    expect(files['sitemap.xml']).not.toContain('404');
+    // 任意の階層の URL で返されるので、相対リンクがあってはいけない
+    for (const [, href] of html.matchAll(/href="([^"]*)"/g)) expect(href, href).toMatch(/^(\/|https:|mailto:)/);
+    expectInternalLinksResolve('404.html', html);
   });
 
   it('every page has a generated OGP image (run `npm run og` after adding a page)', () => {

@@ -306,11 +306,12 @@ export const ARTICLES: GuidePage[] = [
   ...MORE_ARTICLES.slice(4), // Lo-Fi・シティポップ
 ];
 
-function articleCard(a: GuidePage): string {
+/** 一覧ページと 404 ページで共通の記事カード */
+export function articleCard(a: GuidePage): string {
   return `<li><a href="/${a.path}"><span class="t">${a.title.split('｜')[0].split('？')[0]}</span><span class="d">${a.summary}</span></a></li>`;
 }
 
-const CATEGORY_ORDER: GuideCategory[] = ['basics', 'progressions', 'production'];
+export const CATEGORY_ORDER: GuideCategory[] = ['basics', 'progressions', 'production'];
 
 export const INDEX_PAGE: GuidePage = {
   path: 'guide/',

@@ -36,6 +36,13 @@ export interface GuidePage {
   /** 一覧ページ用の短い説明 */
   summary: string;
   published: string;
+  /** 最終更新日（YYYY-MM-DD）。本文を直したときに設定し、無ければ published を使う */
+  updated?: string;
+  /**
+   * 検索エンジンに載せないページ（404 ページ）。canonical・og:url を出さず robots noindex を付ける。
+   * 404.html は存在しない任意の URL で返されるため、URL を特定できない
+   */
+  noindex?: boolean;
   /** 一覧ページでのカテゴリ（記事のみ） */
   category?: GuideCategory;
   body: string;
@@ -48,6 +55,19 @@ export const CATEGORY_LABEL: Record<GuideCategory, string> = {
   progressions: '有名コード進行',
   production: '打ち込み・ジャンル別の作り方',
 };
+
+/** sitemap の lastmod や Article の dateModified に使う最終更新日 */
+export function lastModified(page: Pick<GuidePage, 'published' | 'updated'>): string {
+  return page.updated ?? page.published;
+}
+
+/**
+ * パンくずに出す記事名。直下の h1 と同じ長いタイトルを繰り返さないよう、
+ * 一覧のカードと同じく「｜」「？」以降のサブタイトルを落とす（例: 「王道進行とは」）
+ */
+function shortTitle(page: GuidePage): string {
+  return page.title.split('｜')[0].split('？')[0];
+}
 
 export function escapeHtml(text: string): string {
   return text
@@ -209,17 +229,41 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
   const url = `${SITE_ORIGIN}/${page.path}`;
   const isIndex = page.path === 'guide/';
   const isGuideArticle = page.path.startsWith('guide/') && !isIndex;
-  const jsonLd = !isGuideArticle
-    ? null
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: page.title,
-        description: page.description,
-        datePublished: page.published,
-        mainEntityOfPage: url,
-        publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
-      };
+  const ogImage = `${SITE_ORIGIN}/${ogImageFile(page)}`;
+
+  // パンくず（表示用とBreadcrumbList構造化データで同じ並びを使い、食い違わないようにする）。
+  // path が null の項目は現在のページで、リンクにしない
+  const trail: { name: string; path: string | null }[] = [{ name: SITE_NAME, path: '' }];
+  if (isIndex) trail.push({ name: '作曲ガイド', path: null });
+  else if (isGuideArticle) trail.push({ name: '作曲ガイド', path: 'guide/' }, { name: shortTitle(page), path: null });
+  else trail.push({ name: shortTitle(page), path: null });
+
+  const graph: Record<string, unknown>[] = [];
+  if (isGuideArticle) {
+    graph.push({
+      '@type': 'Article',
+      headline: page.title,
+      description: page.description,
+      datePublished: page.published,
+      dateModified: lastModified(page),
+      image: ogImage,
+      mainEntityOfPage: url,
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    });
+  }
+  if (!page.noindex) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        // 最後（現在のページ）は item 省略可だが、URL が分かっているので明示しておく
+        item: `${SITE_ORIGIN}/${c.path ?? page.path}`,
+      })),
+    });
+  }
+  const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null;
 
   const relatedHtml = related.length
     ? `<section class="related"><h2>ほかの解説</h2><ul class="card-list">${related
@@ -232,11 +276,18 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
         .join('')}</ul></section>`
     : '';
 
-  const crumbs = isIndex
-    ? `<nav class="crumbs"><a href="/">${SITE_NAME}</a> › 作曲ガイド</nav>`
-    : isGuideArticle
-      ? `<nav class="crumbs"><a href="/">${SITE_NAME}</a> › <a href="/guide/">作曲ガイド</a></nav>`
-      : `<nav class="crumbs"><a href="/">${SITE_NAME}</a></nav>`;
+  const crumbs = `<nav class="crumbs" aria-label="パンくずリスト">${trail
+    .map((c) =>
+      c.path === null
+        ? `<span aria-current="page">${escapeHtml(c.name)}</span>`
+        : `<a href="/${c.path}">${escapeHtml(c.name)}</a>`
+    )
+    .join(' › ')}</nav>`;
+
+  // 404 ページは任意の URL で返されるので canonical・og:url を出さない（誤った URL を正規化させない）
+  const urlMeta = page.noindex
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${url}">`;
 
   return `<!doctype html>
 <html lang="ja">
@@ -246,13 +297,12 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
 ${env.adsenseClientId ? adsenseSnippet(env.adsenseClientId) : ''}
 <title>${escapeHtml(page.title)}｜${SITE_NAME}</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-<link rel="canonical" href="${url}">
+${urlMeta}
 <meta name="theme-color" content="#0b1120">
 <meta property="og:type" content="${isGuideArticle ? 'article' : 'website'}">
 <meta property="og:title" content="${escapeHtml(page.title)}">
 <meta property="og:description" content="${escapeHtml(page.description)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_ORIGIN}/${ogImageFile(page)}">
+${page.noindex ? '' : `<meta property="og:url" content="${url}">\n`}<meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="${SITE_NAME}">

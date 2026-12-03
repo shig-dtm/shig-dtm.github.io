@@ -5,13 +5,50 @@
 // ============================================================================
 
 import type { Plugin } from 'vite';
-import { ARTICLES, INDEX_PAGE } from './content';
+import { ARTICLES, CATEGORY_ORDER, INDEX_PAGE, articleCard } from './content';
 import { SITE_PAGES } from './site-pages';
-import { CATEGORY_LABEL, SITE_ORIGIN, escapeHtml, renderPage, type GuideCategory, type GuidePage, type PageEnv } from './render';
+import {
+  CATEGORY_LABEL,
+  SITE_NAME,
+  SITE_ORIGIN,
+  escapeHtml,
+  lastModified,
+  renderPage,
+  toolCta,
+  type GuideCategory,
+  type GuidePage,
+  type PageEnv,
+} from './render';
 
 function allPages(): GuidePage[] {
   return [INDEX_PAGE, ...ARTICLES, ...SITE_PAGES];
 }
+
+/**
+ * 404 ページ。GitHub Pages は存在しない URL に対してルートの 404.html を返すので、
+ * 迷い込んだ利用者をツールと記事一覧へ戻す。任意の階層の URL で返されるため、
+ * リンクはすべて / から始まる絶対パスにしている（renderPage と articleCard も同様）。
+ * path を '' にしているのは OGP 画像にトップページの画像（og/home.png）を使うため。
+ */
+export const NOT_FOUND_PAGE: GuidePage = {
+  path: '',
+  title: 'ページが見つかりません',
+  description: `お探しのページは見つかりませんでした。${SITE_NAME}のツールや作曲ガイドの記事一覧からお探しください。`,
+  summary: '',
+  published: '',
+  noindex: true,
+  body: `
+<p class="lead">お探しのページは見つかりませんでした。URLが間違っているか、ページが移動・削除された可能性があります。</p>
+<p><a href="/">${SITE_NAME}（作曲支援ツール）</a>のトップページか、<a href="/guide/">作曲ガイドの一覧</a>からお探しください。</p>
+${CATEGORY_ORDER.map(
+  (cat) =>
+    `<h2>${CATEGORY_LABEL[cat]}</h2>\n<ul class="card-list">\n${ARTICLES.filter((a) => a.category === cat)
+      .map(articleCard)
+      .join('\n')}\n</ul>`
+).join('\n')}
+${toolCta('コード進行の自動生成やMIDI書き出しは、ツール本体から使えます。')}
+`,
+};
 
 export function renderGuideFiles(env: PageEnv): Record<string, string> {
   const files: Record<string, string> = {};
@@ -29,13 +66,20 @@ export function renderGuideFiles(env: PageEnv): Record<string, string> {
     files[`${page.path}index.html`] = renderPage(page, env, []);
   }
 
+  // AdSense はコンテンツの無いページ（エラーページ等）への広告掲載を認めていないため、404 には広告タグを入れない
+  files['404.html'] = renderPage(NOT_FOUND_PAGE, { gaMeasurementId: env.gaMeasurementId }, []);
+
+  // lastmod は YYYY-MM-DD 形式なので文字列比較で新旧が判定できる。
+  // アプリのトップ（/）はページ側に日付を持たないため、全ページ中の最新日付を使う
+  const pages = allPages();
+  const newest = pages.map(lastModified).reduce((a, b) => (a > b ? a : b));
   const urls = [
-    `${SITE_ORIGIN}/`,
-    ...allPages().map((p) => `${SITE_ORIGIN}/${p.path}`),
+    { loc: `${SITE_ORIGIN}/`, lastmod: newest },
+    ...pages.map((p) => ({ loc: `${SITE_ORIGIN}/${p.path}`, lastmod: lastModified(p) })),
   ];
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}
 </urlset>
 `;
   files['robots.txt'] = `User-agent: *
