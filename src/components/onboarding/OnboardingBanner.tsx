@@ -59,7 +59,7 @@ export default function OnboardingBanner({ open, onClose }: OnboardingBannerProp
             <span className="font-semibold text-cyan-accent">1. 雰囲気を選ぶ</span> →{' '}
             <span className="font-semibold text-cyan-accent">2. 試聴する</span> →{' '}
             <span className="font-semibold text-cyan-accent">3. MIDI書き出し</span>{' '}
-            の3ステップだけで、作曲の土台が作れます。
+            の3ステップで、コード進行・伴奏・ドラム・ベースの土台が作れます。
           </p>
           <button
             type="button"
