@@ -4,9 +4,12 @@
 // 開発サーバー（vite dev）では /guide/ 配下へのアクセスにも同じHTMLを返す。
 // ============================================================================
 
+import { fileURLToPath } from 'node:url';
+import { build as esbuild } from 'esbuild';
 import type { Plugin } from 'vite';
 import { ARTICLES, CATEGORY_ORDER, INDEX_PAGE, articleCard } from './content';
 import { SITE_PAGES } from './site-pages';
+import { TOOLS, TOOLS_INDEX_PAGE } from './tools';
 import {
   CATEGORY_LABEL,
   SITE_NAME,
@@ -21,7 +24,24 @@ import {
 } from './render';
 
 function allPages(): GuidePage[] {
-  return [INDEX_PAGE, ...ARTICLES, ...SITE_PAGES];
+  return [INDEX_PAGE, ...ARTICLES, TOOLS_INDEX_PAGE, ...TOOLS.map((t) => t.page), ...SITE_PAGES];
+}
+
+/**
+ * 便利ツールの画面の処理（guide/tools/<id>/app.ts）を、ブラウザでそのまま読める1つのJSにまとめる。
+ * ツールのページは静的HTMLなので Vite のアプリ本体のバンドルには含めず、ページごとに小さく出力する
+ */
+export async function bundleToolScript(id: string, minify = true): Promise<string> {
+  const result = await esbuild({
+    entryPoints: [fileURLToPath(new URL(`./tools/${id}/app.ts`, import.meta.url))],
+    bundle: true,
+    write: false,
+    format: 'iife',
+    target: 'es2019',
+    minify,
+    legalComments: 'none',
+  });
+  return result.outputFiles[0].text;
 }
 
 /**
@@ -64,6 +84,12 @@ export function renderGuideFiles(env: PageEnv): Record<string, string> {
   }
   for (const page of SITE_PAGES) {
     files[`${page.path}index.html`] = renderPage(page, env, []);
+  }
+  files[`${TOOLS_INDEX_PAGE.path}index.html`] = renderPage(TOOLS_INDEX_PAGE, env, []);
+  for (const t of TOOLS) {
+    // 「ほかのツール」として残りのツールを並べる（記事の「ほかの解説」と同じ枠を使う）
+    const others = TOOLS.filter((x) => x !== t).map((x) => ({ ...x.page, title: x.name }));
+    files[`${t.page.path}index.html`] = renderPage(t.page, env, others);
   }
 
   // AdSense はコンテンツの無いページ（エラーページ等）への広告掲載を認めていないため、404 には広告タグを入れない
@@ -141,6 +167,9 @@ export function renderAppIntroSection(): string {
 <h2 style="margin-top:28px">作曲ガイド</h2>
 <p>コード進行の仕組みや打ち込みのコツを解説しています。コード進行の記事には全12キーのコード表を載せています。（<a href="./guide/">作曲ガイドの一覧</a>）</p>
 ${groups}
+<h2 style="margin-top:28px">便利ツール</h2>
+<p>移調やキー判定、ディレイタイムの計算など、作曲・打ち込み中にさっと使えるツールです。（<a href="./tools/">便利ツールの一覧</a>）</p>
+<ul>${TOOLS.map((t) => `<li><a href="./${t.page.path}">${escapeHtml(t.name)}</a></li>`).join('')}</ul>
 <p class="links" style="margin-top:24px"><a href="./about/">運営者情報・お問い合わせ</a> ・ <a href="./privacy/">プライバシーポリシー</a> ・ <a href="./terms/">利用規約・免責事項</a></p>
 </div>
 </section>`;
@@ -152,14 +181,24 @@ export function guidePagesPlugin(env: PageEnv): Plugin {
     transformIndexHtml(html) {
       return html.replace('<div id="root"></div>', `<div id="root"></div>\n${renderAppIntroSection()}`);
     },
-    generateBundle() {
+    async generateBundle() {
       for (const [fileName, source] of Object.entries(renderGuideFiles(env))) {
         this.emitFile({ type: 'asset', fileName, source });
       }
+      for (const t of TOOLS) {
+        this.emitFile({ type: 'asset', fileName: `tools/${t.id}/app.js`, source: await bundleToolScript(t.id) });
+      }
     },
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? '').split('?')[0].replace(/^\//, '');
+        const toolJs = path.match(/^tools\/([a-z0-9-]+)\/app\.js$/);
+        if (toolJs && TOOLS.some((t) => t.id === toolJs[1])) {
+          // 開発中は毎回ビルドし直して、app.ts の変更をすぐ反映する
+          res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+          res.end(await bundleToolScript(toolJs[1], false));
+          return;
+        }
         const files = renderGuideFiles({});
         const key = path.endsWith('/') || path === '' ? `${path}index.html` : path;
         const body = files[key] ?? files[`${path}/index.html`];

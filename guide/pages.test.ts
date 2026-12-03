@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { INDEX_PAGE } from './content';
 import { ogImageFile } from './render';
+import { TOOLS } from './tools';
 import { parseDeepLink } from '../src/lib/deepLink';
 
 describe('guide pages', () => {
@@ -33,7 +34,7 @@ describe('guide pages', () => {
 
   // 内部リンク（/guide/… /about/ など）の行き先が出力ファイルに存在するかを確かめる
   function expectInternalLinksResolve(name: string, html: string) {
-    for (const [, target] of html.matchAll(/href="\/((?:guide|about|privacy|terms)\/[^"#?]*)"/g)) {
+    for (const [, target] of html.matchAll(/href="\/((?:guide|tools|about|privacy|terms)\/[^"#?]*)"/g)) {
       expect(files[`${target}index.html`], `${name} → /${target}`).toBeDefined();
     }
   }
@@ -70,7 +71,7 @@ describe('guide pages', () => {
   it('sitemap has a lastmod for every url', () => {
     const xml = files['sitemap.xml'];
     const urls = [...xml.matchAll(/<url>(.*?)<\/url>/g)].map((m) => m[1]);
-    expect(urls.length).toBe(1 + 1 + ARTICLES.length + SITE_PAGES.length);
+    expect(urls.length).toBe(1 + 1 + ARTICLES.length + 1 + TOOLS.length + SITE_PAGES.length);
     for (const u of urls) expect(u, u).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   });
 

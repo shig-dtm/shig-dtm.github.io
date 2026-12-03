@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Coffee, MessageSquareHeart, Scale } from 'lucide-react';
+import { BookOpen, Coffee, MessageSquareHeart, Scale, Wrench } from 'lucide-react';
 import FeedbackModal from '@/components/feedback/FeedbackModal';
 import AdSlot from '@/components/ads/AdSlot';
 
@@ -24,6 +24,10 @@ export default function Footer() {
         <a href="./guide/" className="flex items-center gap-1 text-cyan-accent hover:brightness-110">
           <BookOpen size={12} />
           作曲ガイド
+        </a>
+        <a href="./tools/" className="flex items-center gap-1 text-cyan-accent hover:brightness-110">
+          <Wrench size={12} />
+          便利ツール
         </a>
         <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-1 hover:text-slate-300">
           <MessageSquareHeart size={12} />

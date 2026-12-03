@@ -9,6 +9,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // guide/ はビルド時にNode上で動くコード（esbuild を使う plugin.ts など）なので Node 環境でテストする
+    environmentMatchGlobs: [['guide/**', 'node']],
     include: ['src/**/*.test.ts', 'guide/**/*.test.ts'],
     globals: false,
   },

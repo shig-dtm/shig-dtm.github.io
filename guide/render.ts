@@ -46,6 +46,13 @@ export interface GuidePage {
   /** 一覧ページでのカテゴリ（記事のみ） */
   category?: GuideCategory;
   body: string;
+  /**
+   * 便利ツールのページ（tools/◯◯/）が読み込むスクリプト（/ から始まる絶対パス）。
+   * ツールの app.ts を plugin.ts がビルド時に esbuild で1ファイルにまとめて出力する
+   */
+  scripts?: string[];
+  /** そのページだけで使う追加のCSS（ツールの入力欄・結果表示など） */
+  extraStyle?: string;
 }
 
 export type GuideCategory = 'basics' | 'progressions' | 'production';
@@ -229,12 +236,16 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
   const url = `${SITE_ORIGIN}/${page.path}`;
   const isIndex = page.path === 'guide/';
   const isGuideArticle = page.path.startsWith('guide/') && !isIndex;
+  const isToolsIndex = page.path === 'tools/';
+  const isTool = page.path.startsWith('tools/') && !isToolsIndex;
   const ogImage = `${SITE_ORIGIN}/${ogImageFile(page)}`;
 
   // パンくず（表示用とBreadcrumbList構造化データで同じ並びを使い、食い違わないようにする）。
   // path が null の項目は現在のページで、リンクにしない
   const trail: { name: string; path: string | null }[] = [{ name: SITE_NAME, path: '' }];
   if (isIndex) trail.push({ name: '作曲ガイド', path: null });
+  else if (isToolsIndex) trail.push({ name: '便利ツール', path: null });
+  else if (isTool) trail.push({ name: '便利ツール', path: 'tools/' }, { name: shortTitle(page), path: null });
   else if (isGuideArticle) trail.push({ name: '作曲ガイド', path: 'guide/' }, { name: shortTitle(page), path: null });
   else trail.push({ name: shortTitle(page), path: null });
 
@@ -248,6 +259,21 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
       dateModified: lastModified(page),
       image: ogImage,
       mainEntityOfPage: url,
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    });
+  }
+  if (isTool) {
+    // 無料で使えるWebツールであることを検索エンジンに伝える
+    graph.push({
+      '@type': 'WebApplication',
+      name: shortTitle(page),
+      description: page.description,
+      url,
+      image: ogImage,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
     });
   }
@@ -266,7 +292,7 @@ export function renderPage(page: GuidePage, env: PageEnv, related: GuidePage[]):
   const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null;
 
   const relatedHtml = related.length
-    ? `<section class="related"><h2>ほかの解説</h2><ul class="card-list">${related
+    ? `<section class="related"><h2>${isTool ? 'ほかのツール' : 'ほかの解説'}</h2><ul class="card-list">${related
         .map(
           (r) =>
             `<li><a href="/${r.path}"><span class="t">${escapeHtml(r.title)}</span><span class="d">${escapeHtml(
@@ -310,7 +336,7 @@ ${page.noindex ? '' : `<meta property="og:url" content="${url}">\n`}<meta proper
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 ${env.gaMeasurementId ? gaSnippet(env.gaMeasurementId) : ''}
-<style>${STYLE}</style>
+<style>${STYLE}${page.extraStyle ?? ''}</style>
 </head>
 <body>
 <header class="site-header"><div class="inner">
@@ -327,8 +353,9 @@ ${relatedHtml}
 </main>
 <footer class="site-footer">
 <p><a href="/">${SITE_NAME}</a>：コード進行の自動生成からMIDI書き出しまで、ブラウザだけで使える無料の作曲支援ツール</p>
-<p><a href="/guide/">作曲ガイド</a> ・ <a href="/about/">運営者情報・お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/terms/">利用規約・免責事項</a></p>
+<p><a href="/guide/">作曲ガイド</a> ・ <a href="/tools/">便利ツール</a> ・ <a href="/about/">運営者情報・お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/terms/">利用規約・免責事項</a></p>
 </footer>
+${(page.scripts ?? []).map((src) => `<script src="${src}" defer></script>`).join('\n')}
 </body>
 </html>
 `;

@@ -8,6 +8,7 @@
 import { CATEGORY_LABEL, keyTable, note, progressionStrip, toolCta, type GuideCategory, type GuidePage } from './render';
 import { EXTRA_ARTICLES } from './content-extra';
 import { MORE_ARTICLES } from './content-more';
+import { TOOLS, toolCard } from './tools';
 import type { ProgressionStep } from './theory';
 
 const PUBLISHED = '2026-12-01';
@@ -328,6 +329,11 @@ ${CATEGORY_ORDER.map(
       .map(articleCard)
       .join('\n')}\n</ul>`
 ).join('\n')}
+<h2>便利ツール</h2>
+<p>移調・キー判定・ディレイタイム計算など、作曲や打ち込みの途中でさっと使えるツールです。（<a href="/tools/">一覧</a>）</p>
+<ul class="card-list">
+${TOOLS.map(toolCard).join('\n')}
+</ul>
 ${toolCta('解説を読んだら、実際に音を鳴らしてみましょう。「DTM作曲支援ラボ」では、雰囲気や有名進行からコード進行を自動生成し、MIDIファイルとして書き出せます。')}
 `,
 };
