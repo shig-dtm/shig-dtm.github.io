@@ -1,7 +1,7 @@
 {
-  "name": "DTM作曲支援ラボ - 作曲・コード進行アシスタント",
+  "name": "DTM作曲支援ラボ - コード進行と伴奏の自動生成",
   "short_name": "DTM作曲支援ラボ",
-  "description": "雰囲気タグからコード進行とメロディを自動生成し、主要DAW（Cubase／Logic Pro／Studio One／Ableton Live／FL Studioなど）で使えるMIDIファイルとして書き出せる、DTM初心者・作曲初学者のための作曲支援アプリ。",
+  "description": "メロディは浮かぶけどコードが付けられない、作曲初心者のための無料Webアプリ。雰囲気や有名コード進行を選ぶと、コード進行・伴奏・ドラム・ベースを自動生成し、MIDIでDAWへ書き出せます。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
