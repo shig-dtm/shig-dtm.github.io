@@ -33,15 +33,13 @@ test.describe('スモークテスト（フェーズA: 最小E2E）', () => {
 
     // ドラム/ベース/対旋律生成（パート・フレーズタブで）
     await page.getByRole('button', { name: 'パート・フレーズ', exact: true }).click();
-    const drumGenerateButton = page.locator('button', { hasText: /ドラム|パターンで生成/ }).first();
-    await drumGenerateButton.click();
-    await page.waitForTimeout(200);
-
-    const bassButton = page.locator('button', { hasText: /ベースラインを生成|動くベースライン/ }).first();
-    if (await bassButton.count() > 0) {
-      await bassButton.click();
-      await page.waitForTimeout(200);
-    }
+    // 生成後はボタンの文言が「再生成」に変わるので、それで生成されたことを確かめる
+    await page.getByRole('button', { name: 'ドラムを生成する', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'ドラムを再生成する', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'ベースラインを生成', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'ベースラインを再生成', exact: true })).toBeVisible();
+    // 対旋律はメロディを打ち込むまで押せない仕様
+    await expect(page.getByRole('button', { name: '対旋律を生成', exact: true })).toBeDisabled();
   });
 
   test('リロード後にlocalStorageから直前の楽曲データが復元される', async ({ page }) => {
