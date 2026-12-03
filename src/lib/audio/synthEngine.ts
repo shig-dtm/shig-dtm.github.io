@@ -10,6 +10,9 @@
 // 中」から必ず `await engine.ensureAudioContextStarted()` を呼び出した後でなければ
 // 実際には音が出ない設計になっている。これを呼ばずに `play()` や `previewNote()`
 // を呼んでも、ブラウザによっては無音のままになる点に注意。
+//
+// このモジュールは Tone.js ごと動的 import される（audioEngineLoader.ts 経由）。
+// 初期バンドルから直接 import しないこと（Tone.js が初期ロードに戻ってしまう）。
 // ============================================================================
 
 import * as Tone from 'tone';
@@ -23,6 +26,7 @@ import {
   type MidiTrackKind,
   type TimeSignature,
 } from '../../types';
+import { playSilentBuffer, type SilentBufferTarget } from './audioUnlock';
 
 /** -Infinity 相当のミュート音量（dB）。Tone.js の volume.value に設定するとほぼ無音になる。 */
 const MUTE_VOLUME_DB = -Infinity;
@@ -35,6 +39,31 @@ const DEFAULT_PREVIEW_DURATION_SEC = 0.3;
 
 /** onPositionChange の監視間隔（この分解能で再生ヘッド位置を通知する）。 */
 const POSITION_WATCH_INTERVAL = '16n';
+
+/**
+ * ユーザー操作で解錠済みのネイティブ AudioContext を Tone.js のグローバルコンテキストにする。
+ * PlaybackEngine を1つも生成していない段階で呼ぶこと（既存のシンセは古いコンテキストに残るため）。
+ * import 時に Tone.js が自動生成した（未解錠の）既定コンテキストは破棄する。
+ */
+export function adoptAudioContext(ctx: AudioContext): void {
+  const previous = Tone.getContext();
+  if (previous.rawContext === ctx) return;
+  Tone.setContext(ctx);
+  try {
+    previous.dispose();
+  } catch {
+    // 既定コンテキストの破棄に失敗しても再生には影響しない。
+  }
+}
+
+/**
+ * ユーザー操作ハンドラ内から await を挟まずに呼び、Tone.js の AudioContext を同期的に起こす。
+ * resume の完了は待たない（呼び出しが操作と同じコールスタック内で行われることが重要）。
+ */
+export function startAudioContextInGesture(): void {
+  void Tone.start().catch(() => {});
+  playSilentBuffer(Tone.getContext().rawContext as unknown as SilentBufferTarget);
+}
 
 export type MutableTrackKind = 'accompaniment' | 'melody' | 'bass' | 'counter-melody' | 'drums';
 
