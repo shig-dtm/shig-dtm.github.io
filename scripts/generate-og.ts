@@ -10,13 +10,14 @@ import { dirname, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { ARTICLES, INDEX_PAGE } from '../guide/content';
 import { SITE_PAGES } from '../guide/site-pages';
+import { TOOLS, TOOLS_INDEX_PAGE } from '../guide/tools';
 import { ogImageFile, renderHomeOgHtml, renderOgHtml } from '../guide/og';
 
 const publicDir = resolve(process.cwd(), 'public');
 
 const targets: { file: string; html: string }[] = [
   { file: ogImageFile({ path: '' }), html: renderHomeOgHtml() },
-  ...[INDEX_PAGE, ...ARTICLES, ...SITE_PAGES].map((page) => ({ file: ogImageFile(page), html: renderOgHtml(page) })),
+  ...[INDEX_PAGE, ...ARTICLES, TOOLS_INDEX_PAGE, ...TOOLS.map((t) => t.page), ...SITE_PAGES].map((page) => ({ file: ogImageFile(page), html: renderOgHtml(page) })),
 ];
 
 const browser = await chromium.launch();

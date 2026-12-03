@@ -91,7 +91,7 @@ describe('guide pages', () => {
   });
 
   it('every page has a generated OGP image (run `npm run og` after adding a page)', () => {
-    for (const page of [{ path: '' }, INDEX_PAGE, ...ARTICLES, ...SITE_PAGES]) {
+    for (const page of [{ path: '' }, INDEX_PAGE, ...ARTICLES, { path: 'tools/' }, ...TOOLS.map((t) => t.page), ...SITE_PAGES]) {
       expect(existsSync(resolve(__dirname, '..', 'public', ogImageFile(page))), ogImageFile(page)).toBe(true);
     }
   });

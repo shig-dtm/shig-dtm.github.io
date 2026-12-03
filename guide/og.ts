@@ -34,6 +34,11 @@ const CHIPS: Record<string, OgChips> = {
   'guide/modulation/': { kind: 'keywords', items: ['半音上げ', '全音上げ', 'V7を挟む', '共通コード'] },
   'guide/melody-notes/': { kind: 'keywords', items: ['コードトーン', 'テンション', 'アボイドノート'] },
   'guide/drum-patterns/': { kind: 'keywords', items: ['8ビート', '四つ打ち', 'ハーフタイム', 'フィルイン'] },
+  'tools/': { kind: 'keywords', items: ['移調', 'キー判定', 'スケール', 'ディレイ計算'] },
+  'tools/transpose/': { kind: 'progression', items: ['C', 'D', 'E♭'] },
+  'tools/key-finder/': { kind: 'keywords', items: ['FM7 G7 Em7 Am', 'キー：C'] },
+  'tools/scale-chart/': { kind: 'keywords', items: ['メジャー', 'マイナー', 'ドリアン', 'ペンタ'] },
+  'tools/delay-calc/': { kind: 'keywords', items: ['付点8分', '3連符', 'Hz', 'リバーブ'] },
   'guide/bassline/': { kind: 'keywords', items: ['ルート弾き', 'オクターブ・5度', 'アプローチ', '下降ライン'] },
 };
 
@@ -47,7 +52,7 @@ function splitTitle(title: string): { main: string; sub: string } {
 export function renderOgHtml(page: GuidePage): string {
   const { main, sub } = splitTitle(page.title);
   const chips = CHIPS[page.path];
-  const label = page.category ? CATEGORY_LABEL[page.category] : page.path === 'guide/' ? '作曲ガイド' : '';
+  const label = page.category ? CATEGORY_LABEL[page.category] : page.path === 'guide/' ? '作曲ガイド' : page.path.startsWith('tools/') ? '便利ツール' : '';
   const chipsHtml = chips
     ? `<div class="chips ${chips.kind}">${chips.items
         .map((c) => `<span class="chip">${escapeHtml(c)}</span>`)
