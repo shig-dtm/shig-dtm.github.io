@@ -207,6 +207,7 @@ const marusaPage: GuidePage = {
     'シティポップやR&B風の曲で人気の「丸サ進行（IVM7→III7→VIm7→Vm7→I7）」を解説。おしゃれに聞こえる理由（セカンダリードミナントとツーファイブ）、全12キーのコード表、メロディの注意点を紹介します。',
   summary: 'シティポップ・R&B風の定番。おしゃれに聞こえる理由と、メロディで気を付けたい音。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'progressions',
   body: `
 <p class="lead"><strong>丸サ進行</strong>は、おしゃれでジャジーな雰囲気を手軽に出せるコード進行です。シティポップやR&B風のJ-POP、ボカロ曲などで広く使われています。</p>
@@ -219,7 +220,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 
 <h2>おしゃれに聞こえる理由</h2>
 <h3>キーの外の音を使った「寄り道」</h3>
-<p>丸サ進行の III7（E7）と I7（C7）は、キーCのダイアトニックコード（<a href="/guide/degree/">キーの音階だけで作ったコード</a>）ではありません。E7 には G♯、C7 には B♭ という、キーCの音階にない音が含まれています。この<strong>キーの外の音</strong>が、ふつうのポップスとは違う、少し大人びた響きを生みます。</p>
+<p>丸サ進行の III7（E7）・Vm7（Gm7）・I7（C7）は、キーCのダイアトニックコード（<a href="/guide/degree/">キーの音階だけで作ったコード</a>）ではありません。E7 には G♯、Gm7 と C7 には B♭ という、キーCの音階にない音が含まれています。この<strong>キーの外の音</strong>が、ふつうのポップスとは違う、少し大人びた響きを生みます。</p>
 
 <h3>III7 は VIm7 への「強い引力」</h3>
 <p>III7（E7）は、次の VIm7（Am7）を「主役」と見立てたときのドミナント（V7）にあたるコードで、<strong><a href="/guide/secondary-dominant/">セカンダリードミナント</a></strong>と呼ばれます。E7 の G♯ が Am の A へ半音で引っ張られるので、強い流れが生まれます。</p>
@@ -255,6 +256,7 @@ const canonPage: GuidePage = {
     'パッヘルベルの「カノン」に由来する「カノン進行（I→V→VIm→IIIm→IV→I→IV→V）」を解説。感動的に聞こえる理由、なめらかに下がるベースラインの作り方、全12キーのコード表を紹介します。',
   summary: '感動系バラードの定番。下がっていくベースラインの作り方と全キー表。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'progressions',
   body: `
 <p class="lead"><strong>カノン進行</strong>は、クラシックの名曲から生まれた、感動的で温かい雰囲気のコード進行です。J-POPのバラードや、卒業・結婚式で流れるような曲で定番になっています。</p>
@@ -270,7 +272,7 @@ ${note('<p>ローマ数字の読み方は<a href="/guide/degree/">度数（デ�
 <p>カノン進行は、もっとも安定した I で始まり、最後は I に戻りたくなる V で終わります。そのため、8つ目の V から1つ目の I へ自然に戻り、<strong>何周しても違和感なくつながります</strong>。</p>
 
 <h3>ベースが階段のように下がっていく</h3>
-<p>カノン進行の最大の魅力は、ベースラインです。コードの一部を<strong>転回形</strong>（ルート以外の音を一番下にする形）にすると、ベースが「ド→シ→ラ→ソ→ファ→ミ→ファ→ソ」と1音ずつ下がっていきます。</p>
+<p>カノン進行の最大の魅力は、ベースラインです。コードの一部を<strong>転回形</strong>（ルート以外の音を一番下にする形）にすると、ベースが「ド→シ→ラ→ソ→ファ→ミ」と1音ずつ下がり、最後は「ファ→ソ」と上がって次の周回へつながります。</p>
 <div class="table-wrap"><table><caption>キーCでのカノン進行とベース音</caption>
 <thead><tr><th scope="col">コード</th><td>C</td><td>G/B</td><td>Am</td><td>Em/G</td><td>F</td><td>C/E</td><td>F</td><td>G</td></tr></thead>
 <tbody><tr><th scope="row">ベース音</th><td>C</td><td>B</td><td>A</td><td>G</td><td>F</td><td>E</td><td>F</td><td>G</td></tr></tbody></table></div>

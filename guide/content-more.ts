@@ -254,6 +254,7 @@ export const lofiPage: GuidePage = {
     'Lo-Fi（ローファイ・チル）の曲で使われるコード進行を解説。ツーファイブや下降する進行など定番のパターン、7th・9thの重ね方、エレピや揺れ・ノイズの音作り、ゆったりしたリズムの打ち込みのコツを紹介します。',
   summary: 'チル・Lo-Fiで定番のコード進行と、エレピ・ノイズ・ゆるいリズムの作り方。',
   published: PUBLISHED,
+  updated: '2026-12-04',
   category: 'production',
   body: `
 <p class="lead">作業用BGMなどで人気の<strong>Lo-Fi（ローファイ）</strong>。力の抜けた温かい雰囲気は、ジャズ由来の<strong>セブンス・9thのコード</strong>と、わざと少し古びた質感にした音作りから生まれています。</p>
@@ -261,7 +262,7 @@ export const lofiPage: GuidePage = {
 <h2>Lo-Fiの特徴</h2>
 <ul>
 <li><strong>コード</strong>：三和音より、M7・m7・9th など音を重ねたコードが中心。</li>
-<li><strong>テンポ</strong>：ゆったりめ（70〜90前後が多い）。</li>
+<li><strong>テンポ</strong>：ゆったりめ（BPM70〜90前後が多い）。</li>
 <li><strong>リズム</strong>：少しもたれるような、ゆるいハネ（スウィング）。</li>
 <li><strong>音質</strong>：高音を削った、こもった音。レコードのノイズや、テープのような音程の揺れ。</li>
 </ul>
