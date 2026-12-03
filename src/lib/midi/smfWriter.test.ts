@@ -72,4 +72,35 @@ describe('buildStandardMidiFileFromSections', () => {
     expect(containsSubsequence(bytes, Array.from(new TextEncoder().encode('Intro')))).toBe(true);
     expect(containsSubsequence(bytes, Array.from(new TextEncoder().encode('サビ')))).toBe(true);
   });
+
+  it('1セクションのみでも、ベース・カウンターメロディ・ドラムを含む全トラックを書き出す（Markerは書かない）', () => {
+    const note = (track: MidiNoteEvent['track'], pitch: number): MidiNoteEvent => ({
+      track,
+      pitch,
+      startTick: 0,
+      durationTicks: 480,
+      velocity: 90,
+    });
+    const section: ProjectSection = {
+      ...makeSection('s1', 'Aメロ', 'A'),
+      tracks: {
+        accompaniment: [note('accompaniment', 60)],
+        melody: [note('melody', 72)],
+        bass: [note('bass', 36)],
+        'counter-melody': [note('counter-melody', 55)],
+        drums: [note('drums', 36)],
+      },
+    };
+    const bytes = buildStandardMidiFileFromSections([section], 120, DEFAULT_TIME_SIGNATURE);
+
+    // ヘッダーのトラック数 = コンダクター1 + ノートトラック5。
+    const trackCount = (bytes[10] << 8) | bytes[11];
+    expect(trackCount).toBe(6);
+    // ベース(ch2)・カウンターメロディ(ch3)・ドラム(ch9)のNote Onが含まれる。
+    expect(containsSubsequence(bytes, [0x92, 36, 90])).toBe(true);
+    expect(containsSubsequence(bytes, [0x93, 55, 90])).toBe(true);
+    expect(containsSubsequence(bytes, [0x99, 36, 90])).toBe(true);
+    // 1セクションのみのためMarkerメタイベント(FF 06)は含まれない。
+    expect(containsSubsequence(bytes, [0xff, 0x06])).toBe(false);
+  });
 });

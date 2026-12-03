@@ -81,6 +81,26 @@ export default function Header({ onOpenGuide }: { onOpenGuide: () => void }) {
   const [isProjectManagerOpen, setIsProjectManagerOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
 
+  // BPM入力欄は入力中の文字列をローカルに保持し、確定時（blur・Enter）にのみ
+  // 範囲補正してプロジェクトへ反映する（1打鍵ごとの補正・履歴追加を防ぐため）。
+  const [bpmText, setBpmText] = useState(() => String(bpm));
+  useEffect(() => {
+    setBpmText(String(bpm));
+  }, [bpm]);
+
+  const commitBpmText = () => {
+    // 全角数字も受け付ける。
+    const normalized = bpmText.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).trim();
+    const parsed = Number(normalized);
+    if (normalized === '' || !Number.isFinite(parsed)) {
+      setBpmText(String(bpm));
+      return;
+    }
+    const next = Math.min(220, Math.max(40, Math.round(parsed)));
+    setBpmText(String(next));
+    if (next !== bpm) setBpm(next);
+  };
+
   const toggleTheme = () => {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
@@ -147,11 +167,15 @@ export default function Header({ onOpenGuide }: { onOpenGuide: () => void }) {
         <div className="flex items-center gap-1.5">
           <label className="text-xs text-slate-400">BPM</label>
           <input
-            type="number"
-            min={40}
-            max={220}
-            value={bpm}
-            onChange={(e) => setBpm(Math.min(220, Math.max(40, Number(e.target.value) || 80)))}
+            type="text"
+            inputMode="numeric"
+            aria-label="BPM"
+            value={bpmText}
+            onChange={(e) => setBpmText(e.target.value)}
+            onBlur={commitBpmText}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur();
+            }}
             className="h-9 w-16 rounded-lg border border-surface-700 bg-surface-800 px-2 text-center text-sm text-slate-100 focus:border-cyan-accent focus:outline-none"
           />
         </div>

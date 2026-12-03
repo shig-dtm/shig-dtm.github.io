@@ -62,17 +62,21 @@ describe('generateSongStructure (1曲まるごと構成ジェネレーター)', 
         .replace(/(?<![a-zA-Z])7/g, '9');
     const looped = (progression: string) => `${progression} ${progression}`;
 
+    // 注: 分数コードはルートを残したまま最低音を追加する（構成音が1音増える）ため、
+    // 白玉パッドの発音数＝randomVelocity（Math.random）の呼び出し回数も増え、
+    // 固定シーケンス上で以降のバリエーション選択位置がずれる。期待値はその前提での実測値
+    // （マスターキーC#統一・ラスサビのみD転調という検証意図は変わらない）。
     expect(byLabel.get('イントロ')).toBe(viIvIiV);
     expect(byLabel.get('Aメロ①')).toBe(looped(iOverIiiIvIiV));
-    expect(byLabel.get('Bメロ①')).toBe(looped(iIiiIvV));
-    expect(byLabel.get('サビ①')).toBe(looped(fancier(iOverIiiIvIiV)));
-    expect(byLabel.get('Aメロ②')).toBe(looped(viIvIiV));
-    expect(byLabel.get('Bメロ②')).toBe(looped(iIiiIvV));
+    expect(byLabel.get('Bメロ①')).toBe(looped(iOverIiiIvIiV));
+    expect(byLabel.get('サビ①')).toBe(looped(fancier(iIiiIvV)));
+    expect(byLabel.get('Aメロ②')).toBe(looped(iOverIiiIvIiV));
+    expect(byLabel.get('Bメロ②')).toBe(looped(viIvIiV));
     expect(byLabel.get('サビ②')).toBe(looped(fancier(iOverIiiIvIiV)));
     expect(byLabel.get('Bメロ③')).toBe(iIiiIvV);
     // ラスサビ（サビ③）は同じ度数パターンを+1半音した「もっとおしゃれにする」適用後の進行
     // （キーがC#(1)からD(2)へ転調している）。
-    expect(byLabel.get('サビ③')).toBe(looped('Bm9 Gmaj9 Em9 A9'));
-    expect(byLabel.get('アウトロ')).toBe(iOverIiiIvIiV);
+    expect(byLabel.get('サビ③')).toBe(looped('Dmaj9/F# Gmaj9 Em9 A9'));
+    expect(byLabel.get('アウトロ')).toBe(viIvIiV);
   });
 });

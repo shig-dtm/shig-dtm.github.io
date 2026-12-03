@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildChordDefinition, classifyNoteForChordInKey, transposeChordProgression } from './chordUtils';
+import { buildChordDefinition, classifyNoteForChord, classifyNoteForChordInKey, transposeChordProgression } from './chordUtils';
 
 const C_MAJOR_KEY = { keyPitchClass: 0, isMinor: false };
 
@@ -22,17 +22,42 @@ describe('buildChordDefinition（分数コード対応）', () => {
     expect(chord.bassPitchClass).toBeUndefined();
   });
 
-  it('最低音(chordToneMidis[0])が、他のコードトーンより低いbassPitchClassのMIDIノートに置き換わる', () => {
+  it('最低音(chordToneMidis[0])として、全構成音より低いbassPitchClassのMIDIノートが追加される', () => {
     const withoutBass = buildChordDefinition(0, 7, 'maj'); // G
     const withBass = buildChordDefinition(0, 7, 'maj', 11); // G/B
 
-    // ベース以外の構成音（3度・5度）は変化しない。
-    expect(withBass.chordToneMidis.slice(1)).toEqual(withoutBass.chordToneMidis.slice(1));
+    // ルートを含む本来の構成音はすべてそのまま残る。
+    expect(withBass.chordToneMidis.slice(1)).toEqual(withoutBass.chordToneMidis);
 
     // 最低音はピッチクラス11(B)になっており、かつ他の構成音より低い。
     const bassMidi = withBass.chordToneMidis[0];
     expect(((bassMidi % 12) + 12) % 12).toBe(11);
     expect(bassMidi).toBeLessThan(Math.min(...withBass.chordToneMidis.slice(1)));
+  });
+
+  it('G/BはG・B・Dをすべて含み、Bが最低音になる', () => {
+    const chord = buildChordDefinition(0, 7, 'maj', 11); // G/B
+    const pitchClasses = new Set(chord.chordToneMidis.map((m) => m % 12));
+    expect(pitchClasses).toEqual(new Set([7, 11, 2]));
+    const lowest = Math.min(...chord.chordToneMidis);
+    expect(lowest % 12).toBe(11);
+    expect(chord.chordToneMidis[0]).toBe(lowest);
+  });
+
+  it('Cmaj7/EはC・E・G・Bをすべて含み、Eが最低音になる', () => {
+    const chord = buildChordDefinition(0, 0, 'maj7', 4); // Cmaj7/E
+    expect(chord.chordName).toBe('Cmaj7/E');
+    const pitchClasses = new Set(chord.chordToneMidis.map((m) => m % 12));
+    expect(pitchClasses).toEqual(new Set([0, 4, 7, 11]));
+    const lowest = Math.min(...chord.chordToneMidis);
+    expect(lowest % 12).toBe(4);
+    expect(chord.chordToneMidis[0]).toBe(lowest);
+  });
+
+  it('分数コードのルート音は、メロディの当たり判定でアボイドではなくコードトーンになる', () => {
+    const gOverB = buildChordDefinition(0, 7, 'maj', 11); // G/B
+    expect(classifyNoteForChord(gOverB, 67)).toBe('chord-tone'); // G4
+    expect(classifyNoteForChordInKey(gOverB, 67, C_MAJOR_KEY)).toBe('chord-tone');
   });
 
   it('F/G（分数コード）も正しく表示・構築できる', () => {

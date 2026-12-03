@@ -49,7 +49,6 @@ import {
 import { raiseTrackByOctave } from '@/lib/analysis';
 import {
   buildMidiFileName,
-  buildStandardMidiFile,
   buildStandardMidiFileFromSections,
   downloadMidiFile,
 } from '@/lib/midi';
@@ -698,13 +697,12 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
   );
 
   const exportMidi = useCallback(() => {
-    const bytes =
-      doc.sections.length > 1
-        ? buildStandardMidiFileFromSections(doc.sections, doc.bpm, doc.timeSignature)
-        : buildStandardMidiFile({ accompanimentNotes, melodyNotes, bpm: doc.bpm, timeSignature: doc.timeSignature });
+    // セクション数に関わらず全トラック（伴奏・メロディ・ベース・カウンターメロディ・ドラム）を
+    // 書き出す。1セクションのみの場合、セクションMarkerは書き込まれない。
+    const bytes = buildStandardMidiFileFromSections(doc.sections, doc.bpm, doc.timeSignature);
     const filename = buildMidiFileName(doc.moodTagId, doc.bpm);
     downloadMidiFile(bytes, filename);
-  }, [doc.sections, accompanimentNotes, melodyNotes, doc.bpm, doc.timeSignature, doc.moodTagId]);
+  }, [doc.sections, doc.bpm, doc.timeSignature, doc.moodTagId]);
 
   // --- プロジェクト管理（新規作成・切替・削除・エクスポート/インポート） ---
 

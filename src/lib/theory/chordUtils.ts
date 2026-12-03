@@ -133,10 +133,11 @@ function snapBelow(referenceMidi: number, pitchClass: number): number {
  * 指定の小節・ルート・クオリティから ChordDefinition を構築する。
  *
  * @param bassPitchClass 分数コード（オンコード）の最低音（0-11）。省略時・rootPitchClassと
- *   同じ場合は通常のコードと同じ（ルート音＝最低音）になる。指定時は、コードトーン配列の
- *   先頭（従来ルート音が入っていた位置）をこの最低音に差し替える。アレンジ生成（伴奏・
- *   ベースライン）はいずれもchordToneMidis[0]を「最低音・ルート基準」として読むため、
- *   ここで差し替えるだけで両方に自動的に反映される。
+ *   同じ場合は通常のコードと同じ（ルート音＝最低音）になる。指定時は、コードの構成音
+ *   （ルート含む）はすべて残したまま、最も低い構成音よりさらに下にこの最低音を
+ *   chordToneMidisの先頭へ追加する（例: G/B = B2, G3, B3, D4）。アレンジ生成（伴奏・
+ *   ベースライン）はいずれもchordToneMidis[0]を「最低音（ベース基準）」として読むため、
+ *   先頭に追加するだけで両方に自動的に反映される。
  */
 export function buildChordDefinition(
   measureIndex: number,
@@ -168,9 +169,11 @@ export function buildChordDefinition(
     const normalizedBass = normalizePitchClass(bassPitchClass);
     if (normalizedBass !== normalizedRoot) {
       effectiveBassPitchClass = normalizedBass;
-      const lowestOtherTone = Math.min(...chordToneMidis.slice(1));
-      const bassMidi = snapBelow(lowestOtherTone, normalizedBass);
-      chordToneMidis = [bassMidi, ...chordToneMidis.slice(1)];
+      // ルートを差し替えず、全構成音の下にベース音を追加する（ルートが欠けると
+      // 和音が別物になり、当たり音判定でもルートがアボイド扱いになってしまうため）。
+      const lowestChordTone = Math.min(...chordToneMidis);
+      const bassMidi = snapBelow(lowestChordTone, normalizedBass);
+      chordToneMidis = [bassMidi, ...chordToneMidis];
       chordName = `${chordName}/${ROOT_NAMES[normalizedBass]}`;
     }
   }
@@ -243,7 +246,7 @@ export function classifyNoteForChord(chord: ChordDefinition, midiPitch: number):
 //
 // 第1層（最優先◎：コードトーン）はclassifyNoteForChordの最初の判定がキーに
 // 関わらず常に適用されるため、追加実装は不要（分数コードのbassPitchClassも
-// chordToneMidis[0]に反映済みのため同様に扱われる）。
+// chordToneMidis[0]に追加済みのため同様に扱われる）。
 // 第2層は、キー文脈（keyPitchClass・isMinor）を渡した場合のみ有効になる、
 // コードの「機能」（ダイアトニック／セカンダリードミナント／借用和音／
 // ハーフディミニッシュ／ディミニッシュ）に応じた軽量コードスケール判定。

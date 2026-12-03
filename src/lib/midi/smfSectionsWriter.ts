@@ -126,8 +126,10 @@ function buildConductorTrackWithMarkers(
   );
 
   // --- 各セクション開始位置のMarkerメタイベント（絶対tick順=sections順に単調増加） ---
+  // 1セクションのみの場合は区切りとしての意味が無いため、Markerは書き込まない。
   let previousAbsoluteTick = 0;
-  for (let index = 0; index < sections.length; index += 1) {
+  const markerSectionCount = sections.length > 1 ? sections.length : 0;
+  for (let index = 0; index < markerSectionCount; index += 1) {
     const sectionStartTick = sectionStartTicks[index];
     const deltaTime = sectionStartTick - previousAbsoluteTick;
     trackBodyBytes.push(...encodeVariableLengthQuantity(deltaTime), ...buildMarkerMetaEventBytes(sections[index].label));
@@ -221,7 +223,8 @@ function computeSectionStartTicks(sections: ProjectSection[], timeSignature: Tim
 /**
  * 複数セクション（ProjectSection[]）からSMF Format 1のバイナリ全体を構築する。
  *
- * - コンダクタートラック: テンポ・拍子メタイベント + 各セクション開始位置のMarkerメタイベント。
+ * - コンダクタートラック: テンポ・拍子メタイベント + 各セクション開始位置のMarkerメタイベント
+ *   （セクションが2つ以上ある場合のみ）。
  * - ノートトラック: MidiTrackKind（5種）ごとに、全セクションを通してノートが1つでも
  *   存在する場合のみ生成する（存在しない種別は出力しない）。
  * - 各セクションのノートのstartTick/durationTicksはセクション先頭からの相対tickなので、
